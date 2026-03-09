@@ -14,7 +14,7 @@ public class LoginController : Controller
     [HttpPost]
     public IActionResult Login(Usuario usr)
     {
-        if(usr.NombreUsuario == "Juan" && usr.Contrasena == "123")
+        if (usr.NombreUsuario == "Juan" && usr.Contrasena == "123")
         {
             return RedirectToAction("Index", "Home");
         }

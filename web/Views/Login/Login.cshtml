@@ -1,0 +1,22 @@
+@model Usuario
+@{
+    ViewData["Title"] = "Login";
+}
+<link rel="stylesheet" href="~/css/oscar.css" />
+<div class="cont-login">
+    <h3 class="centrado">
+        Bienvenido de nuevo
+    </h3>
+    <form method="post">
+        <div class="form-section">
+            <p>Usuario</p>
+            <p><input type="text" class="caja-texto" asp-for="NombreUsuario" /></p>
+        </div>
+                <div class="form-section">
+            <p>Contraseña</p>
+            <p><input type="text" class="caja-texto" asp-for="Contrasena" /></p>
+        </div>
+        <p><input type="submit" value="Inciar sesión" /></p>
+    </form>
+    <p>@ViewData["MensajeError"]</p>
+</div>

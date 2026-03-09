@@ -21,6 +21,11 @@ html {
   min-height: 100%;
 }
 
+h1{
+  color: var(--secondary-impact-color);
+  font-weight: 1000;
+}
+
 body {
   height: 200vh;
   margin-top: 200px;

@@ -1,7 +1,10 @@
+using web.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IUserProgressService, MockUserProgressService>();
 
 var app = builder.Build();
 

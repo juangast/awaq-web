@@ -12,15 +12,18 @@ public class LoginController : Controller
     }
 
     [HttpPost]
-    public IActionResult Login(Usuario usr)
+    public IActionResult Login(UsuarioLogin usr)
     {
-        if (usr.NombreUsuario == "Juan" && usr.Contrasena == "123")
+        if (ModelState.IsValid)
         {
-            return RedirectToAction("Index", "Home");
-        }
-        else
-        {
-            ViewData["MensajeError"] = "Usuario o contraseña incorreta";
+            if (usr.Username == "Juan" && usr.Password == "123")
+            {
+                return RedirectToAction("Index", "Home");
+            }
+            else
+            {
+                ViewData["MensajeError"] = "Usuario o contraseña incorreta";
+            }
         }
 
         return View();

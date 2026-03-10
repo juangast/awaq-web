@@ -1,3 +1,7 @@
+@import url("shared/colors.css");
+@import url("shared/nav.css");
+
+
 html {
   font-size: 14px;
 }
@@ -17,12 +21,20 @@ html {
   min-height: 100%;
 }
 
+h1{
+  color: var(--secondary-impact-color);
+  font-weight: 1000;
+}
+
 body {
+  height: 200vh;
+  margin-top: 200px;
   margin-bottom: 60px;
+  background-color: var(--primary-bg-color);
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
+  color: var(--bg-secondary-color);
   text-align: end;
 }
 

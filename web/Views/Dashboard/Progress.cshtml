@@ -1,0 +1,67 @@
+@model UserProgressViewModel
+
+@{
+    ViewData["Title"] = "Mi Progreso - AWAQ";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard/styles.css" />
+}
+
+<main>
+    <div class="container">
+        <section class="row">
+            <div class="col-12 text-center">
+                 <h1 class="display-4">Consulta tu progreso</h1>
+                <p>Descubre tu total de puntos y canjéalos en la 
+                tienda digital</p>
+            </div>
+        </section>
+        <section class="row mt-5">
+            <div class="col-12">
+                <div class="panel">
+                    <div class="profile">
+                        <h2 class="profile-title">@Model.UserName</h2>
+                        <div class="profile-info">
+                            <img class="profile-picture"  src="~/img/student.webp" alt="">
+                            <div class="profile-stats">
+                                <h3>Estadísticas</h3>
+                                <ul>
+                                    <li><b>Progreso total: </b>@Model.TotalPercentageAsString()</li>
+                                    <li><b>Tiempo de juego: </b>@Model.TotalTimeAsString()</li>
+                                    <li><b>Puntos: </b>@Model.Points</li>
+                                </ul>
+
+                                <button class="btn btn-success">Canjear puntos</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modules">
+                        <hr class="my-5">
+                        <h3>Minijuegos</h3>
+
+                        @foreach (var game in Model.Minigames){
+                        
+                            <div class="module">
+                                <div class="module-header">
+                                    <b style="float: right;">Tiempo jugado: @game.HoursPlayedAsString()</b>
+                                    <h4><b>@game.Name</b></h4>
+                                </div>
+                                <div class="module-progress">
+                                    <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                                        <div 
+                                            class="progress-bar" 
+                                            style="width: @game.PercentageCompletedAsString()"
+                                        ></div>
+                                    </div>
+                                    <b class="module-progress-percentage">@game.PercentageCompletedAsString()</b>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

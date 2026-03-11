@@ -11,21 +11,33 @@
                 Bienvenido de nuevo
             </h3>
             <form method="post">
-                <div class="mb-3">
-                    <label for="exampleFormControlInput1" class="form-label">
-                        Usuario
-                    </label>
-                    <input type="text" class="form-control" id="exampleFormControlInput1" asp-for="Username">
-                    <span asp-validation-for="Username" class="text-danger"></span>
+                <div class="row">
+                    <div class="col"></div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label for="exampleFormControlInput1" class="form-label">
+                                Usuario
+                            </label>
+                            <input type="text" class="form-control" id="exampleFormControlInput1" asp-for="Username">
+                            <span asp-validation-for="Username" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col"></div>
                 </div>
-                <div class="mb-3">
-                    <label for="inputPassword5" class="form-label">
-                        Contraseña
-                    </label>
-                    <input type="password" id="inputPassword5" class="form-control" asp-for="Password">
-                    <span asp-validation-for="Password" class="text-danger"></span>
+                <div class="row">
+                    <div class="col"></div>
+                    <div class="col-6">
+                        <div class="mb-3">
+                            <label for="inputPassword5" class="form-label">
+                                Contraseña
+                            </label>
+                            <input type="password" id="inputPassword5" class="form-control" asp-for="Password">
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col"></div>
                 </div>
-                <h3 class="centrado"><input type="submit" class="btn btn-primary" value="Inciar sesión" /></h3>
+                <h3 class="centrado"><input type="submit" class="btn btn-primary px-5 py-2" value="Inciar sesión" /></h3>
             </form>
             <p class="centrado text-danger">@ViewData["MensajeError"]</p>
         </div>

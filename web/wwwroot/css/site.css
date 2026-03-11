@@ -43,7 +43,7 @@ body {
 }
 
 .btn-primary{
-    --bs-btn-bg: var(--primary-impact-color);
-    --bs-btn-border-color: var(--primary-impact-color);
-    --bs-btn-hover-bg: var(--secondary-impact-color);
+  --bs-btn-bg: var(--primary-impact-color);
+  --bs-btn-border-color: var(--primary-impact-color);
+  --bs-btn-hover-bg: var(--secondary-impact-color);
 }

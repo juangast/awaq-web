@@ -21,8 +21,14 @@ public class DashboardController : Controller {
     }
 
     public async Task<IActionResult> Progress(){
+
+        var userId = HttpContext.Session.GetString("idUsuario");
+
+        if(userId == null) return RedirectToAction("Login","Login");
         
-        UserProgressViewModel progress = await _userProgress.GetBySession("mock");
+        var username = HttpContext.Session.GetString("username");
+
+        UserProgressViewModel progress = await _userProgress.GetBySession(userId, username);
 
         return View(progress);
     }

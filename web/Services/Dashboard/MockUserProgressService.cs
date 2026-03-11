@@ -1,4 +1,7 @@
 using web.Models;
+using Microsoft.AspNetCore.Mvc;
+using web.Services;
+
 
 namespace web.Services;
 
@@ -10,15 +13,15 @@ public class MockUserProgressService : IUserProgressService{
     /// </summary>
     /// <param name="session">Ignored: we do not work with sessions yet.</param>
     /// <returns></returns>
-    public async Task<UserProgressViewModel> GetBySession(string session){
+    public async Task<UserProgressViewModel> GetBySession(string id, string username){
         
         await Task.Delay(500); // Artificial latency to test asynchronous behaviour.
 
         var progress = new UserProgressViewModel();
 
-        progress.UserName = "Lara Ruiz";
+        progress.UserName = username;
         progress.Points = 150;
-
+        
         progress.Minigames.Add(new MinigameViewModel
         {
             Name = "Memory Match",

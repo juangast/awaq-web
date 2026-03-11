@@ -23,13 +23,15 @@
                     <div class="profile">
                         <h2 class="profile-title">@Model.UserName</h2>
                         <div class="profile-info">
-                            <img class="profile-picture"  src="~/img/student.webp" alt="">
+                            <figure>
+                                <img class="profile-picture"  src="~/img/student.webp" alt="">
+                            </figure>
                             <div class="profile-stats">
                                 <h3>Estadísticas</h3>
-                                <ul>
-                                    <li><b>Progreso total: </b>@Model.TotalPercentageAsString()</li>
-                                    <li><b>Tiempo de juego: </b>@Model.TotalTimeAsString()</li>
-                                    <li><b>Puntos: </b>@Model.Points</li>
+                                <ul class="mb-5">
+                                    <li><i class="fa-solid fa-arrow-trend-up"></i> Progreso total: <b class="emphasis">@Model.TotalPercentageAsString()</b></li>
+                                    <li><i class="fa-regular fa-clock"></i> Tiempo de juego total: <b class="emphasis">@Model.TotalTimeAsString()</b></li>
+                                    <li><i class="fa-regular fa-star"></i> Puntos: <b class="emphasis">@Model.Points</b></li>
                                 </ul>
 
                                 <button class="btn btn-success">Canjear puntos</button>
@@ -44,8 +46,8 @@
                         
                             <div class="module">
                                 <div class="module-header">
-                                    <b style="float: right;">Tiempo jugado: @game.HoursPlayedAsString()</b>
-                                    <h4><b>@game.Name</b></h4>
+                                    <b style="float: right;"><i class="fa-regular fa-clock"></i> Tiempo jugado: <span class="emphasis">@game.HoursPlayedAsString()</span></b>
+                                    <h4><b><i class="fa-solid fa-puzzle-piece"></i> @game.Name</b></h4>
                                 </div>
                                 <div class="module-progress">
                                     <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
@@ -54,7 +56,7 @@
                                             style="width: @game.PercentageCompletedAsString()"
                                         ></div>
                                     </div>
-                                    <b class="module-progress-percentage">@game.PercentageCompletedAsString()</b>
+                                    <b class="module-progress-percentage emphasis">@game.PercentageCompletedAsString()</b>
                                 </div>
                             </div>
                         }

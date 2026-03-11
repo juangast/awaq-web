@@ -26,15 +26,18 @@
 }
 
 .profile .profile-picture{
-    width: 300px;
+    width: 100%;
+    max-width: 300px;
     aspect-ratio: 1;
     border-radius: 30%;
     object-fit: cover;
     background-color: rgba(0,0,0,0.3);
+    display: block;
 }
 
 .profile .profile-stats{
     margin: 30px;
+    padding-left: 50px;
     flex-grow: 3;
     min-width: 300px;
 }
@@ -44,15 +47,15 @@
     flex-direction: column;
     justify-content: space-around;
     min-height: 150px;
-    list-style-type: circle; /* círculo vacío */
+    padding: 0;
+    margin: 0;
+    list-style: none;
     font-size: 1.2em;
 }
 
 .profile-stats button{
-    width: 80%;
+    width: calc(100% - 20px);
     padding: 10px;
-    margin-left: 10%;
-    margin-right: 10%;
     font-size: 1.2em;
     background-color: var(--primary-impact-color);
 }
@@ -70,8 +73,6 @@
     padding: 50px;
 }
 
-
-
 .progress-bar{
     background-color: var(--primary-impact-color);
 }
@@ -88,4 +89,20 @@
 
 .module-progress-percentage {
     margin-left: 50px;
+}
+
+.emphasis{
+    font-size: 1.1em;
+    color: var(--primary-impact-color);
+}
+
+@media (max-width: 768px) {
+    .panel{
+        padding: 20px;
+    }
+
+    .profile .profile-stats{
+        margin: 0;
+        padding: 0;
+    }
 }

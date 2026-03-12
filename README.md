@@ -2,12 +2,12 @@
 
 ## Avance
 
-Durante el primer sprint, se han desarrollado las siguientes pantallas:
+Durante el primer sprint, se desarrollaron las siguientes pantallas:
 
 - Inicio de sesión (Login)
 - Panel de progreso (Dashboard)
 
-Para el próximo sprint, quedan pendientes:
+Para próximo sprints, quedan pendientes:
 
 - Landing page (incluye formulario de registro)
 - Preguntas frecuentes (FAQ)

@@ -13,6 +13,7 @@ public class HomeController : Controller
             return RedirectToAction("Login","Login");
         }
         ViewData["username"] = HttpContext.Session.GetString("username");
+        ViewData["idUsuario"] = HttpContext.Session.GetInt32("idUsuario");
 
         return View();
     }

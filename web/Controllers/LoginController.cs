@@ -20,15 +20,7 @@ public class LoginController : Controller
             if (usr.Username == "Juan" && usr.Password == "123")
             {
 
-                int idUsuario = 0;
-                if(usr.Username == "Juan")
-                {
-                    idUsuario = 1;
-                }
-                else
-                {
-                    idUsuario = 2;
-                }
+                int idUsuario = 1;
 
                 HttpContext.Session.SetString("username",usr.Username);
                 HttpContext.Session.SetInt32("idUsuario",idUsuario);

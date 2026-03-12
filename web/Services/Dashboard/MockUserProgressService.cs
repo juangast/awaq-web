@@ -23,45 +23,45 @@ public class MockUserProgressService : IUserProgressService{
         progress.PicturePath = "student2.webp";
         progress.Points = 150;
         
-        progress.Minigames.Add(new MinigameViewModel
-        {
-            Name = "Memory Match",
-            Description = "Match pairs of cards as fast as possible.",
-            HoursPlayed = 1.5f,
-            PercentageCompleted = 80f
-        });
+     progress.Minigames.Add(new MinigameViewModel
+{
+    Name = "Memoria de Parejas",
+    Description = "Encuentra las parejas de cartas lo más rápido posible.",
+    HoursPlayed = 1.5f,
+    PercentageCompleted = 80f
+});
 
-        progress.Minigames.Add(new MinigameViewModel
-        {
-            Name = "Word Builder",
-            Description = "Create words from random letters.",
-            HoursPlayed = 2.0f,
-            PercentageCompleted = 60f
-        });
+progress.Minigames.Add(new MinigameViewModel
+{
+    Name = "Constructor de Palabras",
+    Description = "Forma palabras usando letras aleatorias.",
+    HoursPlayed = 2.0f,
+    PercentageCompleted = 60f
+});
 
-        progress.Minigames.Add(new MinigameViewModel
-        {
-            Name = "Number Puzzle",
-            Description = "Arrange numbers in the correct order.",
-            HoursPlayed = 0.75f,
-            PercentageCompleted = 40f
-        });
+progress.Minigames.Add(new MinigameViewModel
+{
+    Name = "Rompecabezas Numérico",
+    Description = "Ordena los números en la secuencia correcta.",
+    HoursPlayed = 0.75f,
+    PercentageCompleted = 40f
+});
 
-        progress.Minigames.Add(new MinigameViewModel
-        {
-            Name = "Reaction Test",
-            Description = "Test your reaction speed.",
-            HoursPlayed = 0.5f,
-            PercentageCompleted = 90f
-        });
+progress.Minigames.Add(new MinigameViewModel
+{
+    Name = "Prueba de Reacción",
+    Description = "Pon a prueba tu velocidad de reacción.",
+    HoursPlayed = 0.5f,
+    PercentageCompleted = 90f
+});
 
-        progress.Minigames.Add(new MinigameViewModel
-        {
-            Name = "Pattern Finder",
-            Description = "Identify visual patterns quickly.",
-            HoursPlayed = 1.25f,
-            PercentageCompleted = 70f
-        });
+progress.Minigames.Add(new MinigameViewModel
+{
+    Name = "Buscador de Patrones",
+    Description = "Identifica patrones visuales rápidamente.",
+    HoursPlayed = 1.25f,
+    PercentageCompleted = 70f
+});
 
         return progress;
     }

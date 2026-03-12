@@ -9,6 +9,7 @@ namespace web.Models;
 public class UserProgressViewModel {
     public string? UserName { get; set; }
     public int Points { get; set; }
+    public string PicturePath { get; set; }
     public List<MinigameViewModel> Minigames { get; set; } = new();
 
     private float GetTotalPercentage(){

@@ -20,6 +20,7 @@ public class MockUserProgressService : IUserProgressService{
         var progress = new UserProgressViewModel();
 
         progress.UserName = username;
+        progress.PicturePath = "student2.webp";
         progress.Points = 150;
         
         progress.Minigames.Add(new MinigameViewModel

@@ -1,0 +1,195 @@
+@model web.Models.PostulantViewModel
+@{
+    ViewData["Title"] = "Postulación";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/postulant.css" />
+}
+
+<div class="container text-center mt-4">
+    <!-- Hero Section -->
+    <h1 class="postulant-hero-title">Bienvenido a Awaq</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+            <p class="postulant-hero-text">
+                En nuestra ONG trabajamos por la protección del jaguar y su hábitat.<br />
+                A través de educación digital y experiencias interactivas, buscamos <br />
+                inspirar a nuevas generaciones a cuidar el planeta.
+            </p>
+        </div>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="row g-4 mb-5 text-start justify-content-center">
+        <!-- Juego -->
+        <div class="col-md-4">
+            <div class="awaq-card">
+                <div class="awaq-card-icon">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <h3 class="awaq-card-title">Juego</h3>
+                <p class="awaq-card-text">Disfruta de esta experiencia interactiva y aprende sobre la naturaleza</p>
+                <button type="button" class="awaq-btn">A jugar</button>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="col-md-4">
+            <div class="awaq-card">
+                <div class="awaq-card-icon">
+                    <i class="fa-regular fa-circle-question"></i>
+                </div>
+                <h3 class="awaq-card-title">Preguntas frecuentes</h3>
+                <p class="awaq-card-text">Encuentra respuestas a las dudas más comunes de nuestros usuarios</p>
+                <button type="button" class="awaq-btn">Ver FAQ</button>
+            </div>
+        </div>
+
+        <!-- Nosotros -->
+        <div class="col-md-4">
+            <div class="awaq-card">
+                <div class="awaq-card-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3 class="awaq-card-title">Sobre nosotros</h3>
+                <p class="awaq-card-text">Conoce nuestro equipo y la historia de esta organización</p>
+                <button type="button" class="awaq-btn">Conoce más</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Section Title -->
+    <h2 class="postulant-section-title">Postúlate</h2>
+    <p class="postulant-hero-text pb-2 mb-0" style="font-weight: 500;">Forma parte de nuestro programa de estaciones biológicas</p>
+
+    <!-- Form Section -->
+    <div class="row justify-content-center text-start">
+        <div class="col-md-10 col-lg-8">
+            <div class="postulant-form-card">
+                <form asp-action="Postulant" asp-controller="Postulant" method="post">
+                    
+                    <!-- Nombres y Apellidos -->
+                    <div class="mb-4">
+                        <label class="form-label">Nombre completo</label>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input asp-for="Nombres" class="awaq-input" placeholder="Nombre(s)" />
+                                <span asp-validation-for="Nombres" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <input asp-for="Apellidos" class="awaq-input" placeholder="Apellido(s)" />
+                                <span asp-validation-for="Apellidos" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Correo -->
+                    <div class="mb-4">
+                        <label class="form-label">Correo electrónico</label>
+                        <input asp-for="CorreoElectronico" type="email" class="awaq-input" placeholder="usuario@ejemplo.com" />
+                        <span asp-validation-for="CorreoElectronico" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Residencia -->
+                    <div class="mb-4">
+                        <label class="form-label">Lugar de residencia</label>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <select asp-for="Pais" class="awaq-select">
+                                    <option value="" disabled selected>País</option>
+                                    <option value="Mexico">México</option>
+                                    <option value="Colombia">Colombia</option>
+                                    <option value="Peru">Perú</option>
+                                </select>
+                                <span asp-validation-for="Pais" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <select asp-for="Ciudad" class="awaq-select">
+                                    <option value="" disabled selected>Ciudad</option>
+                                    <option value="CDMX">CDMX</option>
+                                    <option value="Monterrey">Monterrey</option>
+                                    <option value="Bogota">Bogotá</option>
+                                </select>
+                                <span asp-validation-for="Ciudad" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fecha de nacimiento -->
+                    <div class="mb-4">
+                        <label class="form-label">Fecha de nacimiento</label>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <select asp-for="DiaNacimiento" class="awaq-select">
+                                    <option value="" disabled selected>Día</option>
+                                    @for(int i = 1; i <= 31; i++) {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="DiaNacimiento" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <select asp-for="MesNacimiento" class="awaq-select">
+                                    <option value="" disabled selected>Mes</option>
+                                    <option value="1">Enero</option>
+                                    <option value="2">Febrero</option>
+                                    <option value="3">Marzo</option>
+                                    <option value="4">Abril</option>
+                                    <option value="5">Mayo</option>
+                                    <option value="6">Junio</option>
+                                    <option value="7">Julio</option>
+                                    <option value="8">Agosto</option>
+                                    <option value="9">Septiembre</option>
+                                    <option value="10">Octubre</option>
+                                    <option value="11">Noviembre</option>
+                                    <option value="12">Diciembre</option>
+                                </select>
+                                <span asp-validation-for="MesNacimiento" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <select asp-for="AnoNacimiento" class="awaq-select">
+                                    <option value="" disabled selected>Año</option>
+                                    @for(int i = DateTime.Now.Year; i >= 1950; i--) {
+                                        <option value="@i">@i</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="AnoNacimiento" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Telefono -->
+                    <div class="mb-5">
+                        <label class="form-label">Número de teléfono</label>
+                        <div class="row g-3">
+                            <div class="col-md-3 col-4">
+                                <select asp-for="CodigoTelefono" class="awaq-select">
+                                    <option value="" disabled selected>Cód.</option>
+                                    <option value="+52">+52 (MX)</option>
+                                    <option value="+57">+57 (CO)</option>
+                                    <option value="+51">+51 (PE)</option>
+                                </select>
+                                <span asp-validation-for="CodigoTelefono" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-9 col-8">
+                                <input asp-for="NumeroTelefono" class="awaq-input" placeholder="Número" />
+                                <span asp-validation-for="NumeroTelefono" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <button type="reset" class="awaq-btn-outline">Limpiar formulario</button>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" class="awaq-btn-submit">Postularme</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

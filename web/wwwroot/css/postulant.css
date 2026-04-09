@@ -14,54 +14,6 @@
     margin-bottom: 40px;
 }
 
-/* --- Cards (Juego, FAQ, Sobre nosotros) --- */
-.awaq-card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.awaq-card-icon {
-    font-size: 1.5rem;
-    color: #333;
-    margin-bottom: 15px;
-}
-
-.awaq-card-title {
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-.awaq-card-text {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 20px;
-    flex-grow: 1;
-}
-
-.awaq-btn {
-    background-color: var(--primary-impact-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 20px;
-    font-weight: 600;
-    text-align: center;
-    width: 100%;
-    transition: background-color 0.2s;
-}
-
-.awaq-btn:hover {
-    background-color: var(--secondary-impact-color);
-    color: white;
-}
-
 /* --- Formulario de Postulación --- */
 .postulant-section-title {
     color: var(--secondary-impact-color);
@@ -73,34 +25,52 @@
 
 .postulant-form-card {
     background-color: #ffffff;
-    border-radius: 16px;
-    padding: 40px;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
     margin-top: 30px;
     margin-bottom: 50px;
 }
 
+/* Info Box */
+.info-alert-box {
+    background-color: #eef4ff; /* Un azul muy tenue */
+    border-radius: 8px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    color: #557297;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.info-alert-icon {
+    font-size: 1.3rem;
+    color: #3b5b8d;
+    margin-right: 15px;
+}
+
 .form-label {
-    font-weight: 600;
-    color: #111;
-    margin-bottom: 10px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
     font-size: 1rem;
 }
 
-/* Inputs y Selects */
+/* Inputs y Selects rediseñados (Merge con Crear Cuenta) */
 .awaq-input, .awaq-select {
-    background-color: #DEE7DF; /* Tono verde claro grisáceo casi como el fondo */
-    border: 2px solid transparent;
-    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1px solid #7EA87E; /* Borde verde en contraste */
+    border-radius: 6px;
     padding: 12px 15px;
-    color: #333;
+    color: #111;
     font-size: 1rem;
     width: 100%;
     transition: all 0.2s;
 }
 
 .awaq-input::placeholder {
-    color: #7b8a7f;
+    color: #99a999;
 }
 
 .awaq-select {
@@ -111,56 +81,56 @@
     background-repeat: no-repeat;
     background-position: right 15px center;
     background-size: 14px;
-    color: #555;
+    color: #111;
 }
 
 .awaq-input:focus, .awaq-select:focus {
-    background-color: #d1ddd2;
-    border-color: var(--primary-impact-color);
+    border-color: var(--secondary-impact-color);
     outline: none;
-    box-shadow: 0 0 0 0.15rem rgba(46, 125, 50, 0.25);
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
 }
 
 /* Custom error message coloring */
 .text-danger {
     color: #d9534f !important;
+    font-size: 0.8rem;
     margin-top: 5px;
     display: block;
 }
 
 /* Botones de formulario */
 .awaq-btn-outline {
-    background-color: #e5e5e5;
-    color: #4a4a4a;
+    background-color: #e8e8e8;
+    color: #555;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     padding: 14px 20px;
     font-weight: 600;
     text-align: center;
     width: 100%;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     transition: background-color 0.2s;
 }
 
 .awaq-btn-outline:hover {
-    background-color: #d4d4d4;
+    background-color: #dadada;
     color: #111;
 }
 
 .awaq-btn-submit {
-    background-color: var(--secondary-impact-color); 
+    background-color: #1e3a1d; /* Verde muy oscuro como en la imagen */
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     padding: 14px 20px;
     font-weight: 700;
     text-align: center;
     width: 100%;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     transition: background-color 0.2s;
 }
 
 .awaq-btn-submit:hover {
-    background-color: #1e3a1d;
+    background-color: #152914;
     color: white;
 }

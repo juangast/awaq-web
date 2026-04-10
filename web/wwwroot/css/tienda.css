@@ -10,14 +10,15 @@
 
 .tienda-card {
     position: absolute;
-    right: 0;
-    top: 0;
-    width: 300px;
+    right: 120px;
+    top: 10px;
+    width: 240px;
     height: 80px;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1;
+    border-radius: 10px;
 }
 
 .tienda-card .card-body {
@@ -25,7 +26,7 @@
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    padding-left: 1.5rem;
+    padding-left: 2.0rem;
 }
 
 .tienda-grid {
@@ -43,8 +44,10 @@
     border-radius: 1rem;
     padding: 1.5rem;
     width: 240px;
-    height: 400px;
+    height: 420px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
 }
 
 .tienda-item-img {
@@ -64,6 +67,10 @@
     font-size: 1.4rem;
     font-weight: 600;
     margin: 0.5rem 0 0.25rem;
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .tienda-item-price {
@@ -97,5 +104,5 @@
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 0.75rem;
+    margin-top: auto;
 }

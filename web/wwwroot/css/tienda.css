@@ -106,3 +106,17 @@
     cursor: pointer;
     margin-top: auto;
 }
+
+.tienda-item-btn.owned {
+    background-color: #f5a623;
+    cursor: pointer;
+}
+
+.tienda-item-btn.owned:hover {
+    background-color: #e09612;
+}
+
+.tienda-item-btn.equipped {
+    background-color: #2196F3;
+    cursor: default;
+}

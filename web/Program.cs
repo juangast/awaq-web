@@ -8,7 +8,7 @@ builder.Services.AddScoped<IUserProgressService, MockUserProgressService>();
 
 builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 {
-    client.BaseAddress = new Uri("https://192.168.0.179:2367/");
+    client.BaseAddress = new Uri("https://10.22.165.215:2367/");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator

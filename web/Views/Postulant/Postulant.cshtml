@@ -1,0 +1,106 @@
+@model web.Models.PostulantViewModel
+@{
+    ViewData["Title"] = "Postulación";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/postulant.css" />
+}
+
+<div class="container text-center mt-4">
+    <!-- Hero Section -->
+    <h1 class="postulant-hero-title">Bienvenido a Awaq</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+            <p class="postulant-hero-text">
+                En nuestra ONG trabajamos por la protección del jaguar y su hábitat.<br />
+                A través de educación digital y experiencias interactivas, buscamos <br />
+                inspirar a nuevas generaciones a cuidar el planeta.
+            </p>
+        </div>
+    </div>
+
+    <!-- Form Section Title -->
+    <h2 class="postulant-section-title">Postúlate</h2>
+    <p class="postulant-hero-text pb-2 mb-0" style="font-weight: 500;">Forma parte de nuestro programa de estaciones biológicas</p>
+
+    <!-- Form Section -->
+    <div class="row justify-content-center text-start">
+        <div class="col-md-8 col-lg-7">
+            <div class="postulant-form-card">
+                
+                <!-- Info Alert -->
+                <div class="info-alert-box">
+                    <i class="fa-solid fa-circle-info info-alert-icon"></i>
+                    <span>Se ha cargado tu <strong>información</strong>. Puedes editar los campos antes de postularte.</span>
+                </div>
+
+                <form asp-action="Postulant" asp-controller="Postulant" method="post">
+                    
+                    <!-- Nombre Completo -->
+                    <div class="mb-4">
+                        <label class="form-label">Nombre completo</label>
+                        <input asp-for="NombreCompleto" class="awaq-input" />
+                        <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+                    </div>
+
+                    <!-- Correo electrónico -->
+                    <div class="mb-4">
+                        <label class="form-label">Correo electrónico</label>
+                        <input asp-for="CorreoElectronico" type="email" class="awaq-input" />
+                        <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+                    </div>
+
+                    <!-- Residencia -->
+                    <div class="mb-4">
+                        <label class="form-label">Lugar de residencia</label>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <select asp-for="Pais" class="awaq-select">
+                                    <option value="" disabled selected>País</option>
+                                    <option value="Mexico">México</option>
+                                    <option value="Colombia">Colombia</option>
+                                    <option value="Peru">Perú</option>
+                                </select>
+                                <span asp-validation-for="Pais" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <select asp-for="Ciudad" class="awaq-select">
+                                    <option value="" disabled selected>Ciudad</option>
+                                    <option value="Monterrey">Monterrey</option>
+                                    <option value="CDMX">CDMX</option>
+                                    <option value="Bogota">Bogotá</option>
+                                </select>
+                                <span asp-validation-for="Ciudad" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fecha de nacimiento -->
+                    <div class="mb-4">
+                        <label class="form-label">Fecha de nacimiento</label>
+                        <input asp-for="FechaNacimiento" type="date" class="awaq-input" />
+                        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                    </div>
+
+                    <!-- Telefono -->
+                    <div class="mb-5">
+                        <label class="form-label">Numero de telefono</label>
+                        <input asp-for="Telefono" class="awaq-input" placeholder="+52 81 1234 5678" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <button type="reset" class="awaq-btn-outline">Limpiar formulario</button>
+                        </div>
+                        <div class="col-md-6">
+                            <button type="submit" class="awaq-btn-submit">Postularme</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

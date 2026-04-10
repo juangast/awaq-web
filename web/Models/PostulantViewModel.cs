@@ -1,0 +1,28 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace web.Models
+{
+    public class PostulantViewModel
+    {
+        [Required(ErrorMessage = "El nombre completo es obligatorio")]
+        public string NombreCompleto { get; set; }
+
+        [Required(ErrorMessage = "El correo electrónico es obligatorio")]
+        [EmailAddress(ErrorMessage = "Ingresa un formato de correo válido")]
+        public string CorreoElectronico { get; set; }
+
+        [Required(ErrorMessage = "Seleccionar el país es obligatorio")]
+        public string Pais { get; set; }
+
+        [Required(ErrorMessage = "Seleccionar la ciudad es obligatoria")]
+        public string Ciudad { get; set; }
+
+        [Required(ErrorMessage = "Se requiere la fecha de nacimiento")]
+        [DataType(DataType.Date)]
+        public DateTime? FechaNacimiento { get; set; }
+
+        [Required(ErrorMessage = "El número telefónico es obligatorio")]
+        public string Telefono { get; set; }
+    }
+}

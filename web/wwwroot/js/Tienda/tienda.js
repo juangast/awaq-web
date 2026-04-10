@@ -15,9 +15,9 @@ async function loadSkins() {
         }
 
         return `
-            <div class="tienda-item" data-skin-id="${skin.skinId}">
+            <div class="tienda-item" data-skin-id="${skin.skin_id}">
                 <div class="tienda-item-img">
-                    <img src="/img/tienda/${skin.imageUrl}" alt="${skin.name}" />
+                    <img src="/img/tienda/${skin.image_url}" alt="${skin.name}" />
                 </div>
                 <h3 class="tienda-item-name">${skin.name}</h3>
                 <div class="tienda-item-price">

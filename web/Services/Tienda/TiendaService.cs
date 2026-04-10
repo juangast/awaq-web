@@ -21,15 +21,6 @@ public class TiendaService : ITiendaService
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         var skins = JsonSerializer.Deserialize<List<SkinViewModel>>(json, options) ?? new List<SkinViewModel>();
 
-        // Strip the /img/tienda/ prefix from image_url, keep just the filename
-        foreach (var skin in skins)
-        {
-            if (!string.IsNullOrEmpty(skin.ImageUrl))
-            {
-                skin.ImageUrl = Path.GetFileName(skin.ImageUrl);
-            }
-        }
-
         return skins;
     }
 }

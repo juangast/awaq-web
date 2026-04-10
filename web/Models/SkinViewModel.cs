@@ -2,11 +2,11 @@ namespace web.Models;
 
 public class SkinViewModel
 {
-    public int SkinId { get; set; }
-    public string Name { get; set; } = "";
-    public string Description { get; set; } = "";
-    public string ImageUrl { get; set; } = "";
-    public int Price { get; set; }
-    public int Owned { get; set; }
-    public int Equipped { get; set; }
+    public int skin_id { get; set; }
+    public string name { get; set; } = "";
+    public string description { get; set; } = "";
+    public string image_url { get; set; } = "";
+    public int price { get; set; }
+    public int owned { get; set; }
+    public int equipped { get; set; }
 }

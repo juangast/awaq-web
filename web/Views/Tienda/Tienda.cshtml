@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Tienda";
+}
+
+<link rel="stylesheet" href="~/css/tienda.css" asp-append-version="true" />
+
+<div class="tienda-header position-relative text-center">
+    <h1 class="display-4">Tienda</h1>
+    <p>Compra skins y personaliza tu experiencia</p>
+    <div class="card tienda-card">
+        <div class="card-body">
+            <span class="coin-icon">S</span>
+            <h5 class="card-text"><span id="coins-amount">0</span> monedas</h5>
+        </div>
+    </div>
+
+    <div class="tienda-grid" id="tienda-grid">
+    </div>
+
+    <div id="tienda-toast" class="tienda-toast">
+        <span>Se ha validado tu compra</span>
+        <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+</div>
+
+<script src="~/js/Tienda/tienda.js"></script>

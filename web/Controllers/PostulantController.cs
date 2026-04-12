@@ -26,6 +26,7 @@ namespace web.Controllers
         {
             if (ModelState.IsValid)
             {
+                TempData["Confirmacion"] = "¡Te has postulado exitosamente! Pronto recibirás noticias.";
                 return RedirectToAction("Postulant");
             }
             return View(model);

@@ -26,6 +26,14 @@
         <div class="col-md-8 col-lg-7">
             <div class="postulant-form-card">
                 
+                @if (TempData["Confirmacion"] != null)
+                {
+                    <div class="alert-success-box">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>@TempData["Confirmacion"]</span>
+                    </div>
+                }
+
                 <div class="info-alert-box">
                     <i class="fa-solid fa-circle-info info-alert-icon"></i>
                     <span>Se ha cargado tu <strong>información</strong>. Puedes editar los campos antes de postularte.</span>
@@ -75,7 +83,7 @@
                     </div>
 
                     <div class="mb-5">
-                        <label class="form-label">Numero de telefono</label>
+                        <label class="form-label">Número de teléfono</label>
                         <input asp-for="Telefono" class="awaq-input" placeholder="+52 81 1234 5678" />
                         <span asp-validation-for="Telefono" class="text-danger"></span>
                     </div>

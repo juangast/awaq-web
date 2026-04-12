@@ -41,8 +41,15 @@ public class TiendaController : Controller
     public async Task<IActionResult> BuySkin([FromBody] BuySkinRequest req)
     {
         var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
-        var coins = await _tiendaService.BuySkin(postulantId, req.skin_id);
-        return Json(coins);
+        try
+        {
+            var coins = await _tiendaService.BuySkin(postulantId, req.skin_id);
+            return Json(coins);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
     }
 
     public record EquipSkinRequest(int skin_id);

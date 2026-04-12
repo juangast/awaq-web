@@ -111,7 +111,7 @@
 }
 
 .awaq-btn-submit {
-    background-color: #1e3a1d;
+    background-color: var(--primary-impact-color);
     color: white;
     border: none;
     border-radius: 6px;
@@ -124,6 +124,6 @@
 }
 
 .awaq-btn-submit:hover {
-    background-color: #152914;
+    background-color: var(--secondary-impact-color);
     color: white;
 }

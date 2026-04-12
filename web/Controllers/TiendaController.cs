@@ -35,7 +35,10 @@ public class TiendaController : Controller
         return Json(coins);
     }
 
-    public record BuySkinRequest(int skin_id);
+    public class BuySkinRequest
+    {
+        public int skin_id { get; set; }
+    }
 
     [HttpPost]
     public async Task<IActionResult> BuySkin([FromBody] BuySkinRequest req)
@@ -52,7 +55,10 @@ public class TiendaController : Controller
         }
     }
 
-    public record EquipSkinRequest(int skin_id);
+    public class EquipSkinRequest
+    {
+        public int skin_id { get; set; }
+    }
 
     [HttpPost]
     public async Task<IActionResult> EquipSkin([FromBody] EquipSkinRequest req)

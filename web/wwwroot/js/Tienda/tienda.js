@@ -86,7 +86,6 @@ async function buySkin(skinId) {
 
     currentCoins = data.coins;
     document.getElementById('coins-amount').textContent = data.coins;
-
     if (skinsById[skinId]) skinsById[skinId].owned = 1;
     refreshAffordability();
     showPurchaseToast();

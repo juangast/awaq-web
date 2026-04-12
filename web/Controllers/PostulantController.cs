@@ -5,6 +5,7 @@ namespace web.Controllers
 {
     public class PostulantController : Controller
     {
+        
         [HttpGet]
         public IActionResult Postulant()
         {

@@ -19,6 +19,7 @@ public class TiendaController : Controller
         return View();
     }
 
+
     [HttpGet]
     public async Task<IActionResult> GetSkins()
     {

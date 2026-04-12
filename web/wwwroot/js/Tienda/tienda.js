@@ -77,15 +77,15 @@ async function buySkin(skinId) {
         body: JSON.stringify({ skin_id: skinId })
     });
 
+    const data = await response.json();
+
     if (!response.ok) {
-        alert('No se pudo comprar el skin');
+        showErrorToast(data.error || 'No se pudo comprar el skin');
         return;
     }
 
-    const data = await response.json();
     currentCoins = data.coins;
     document.getElementById('coins-amount').textContent = data.coins;
-
     if (skinsById[skinId]) skinsById[skinId].owned = 1;
     refreshAffordability();
     showPurchaseToast();
@@ -97,6 +97,15 @@ function showPurchaseToast() {
     toast.classList.add('show');
     clearTimeout(showPurchaseToast._t);
     showPurchaseToast._t = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function showErrorToast(message) {
+    const toast = document.getElementById('tienda-error-toast');
+    if (!toast) return;
+    document.getElementById('tienda-error-msg').textContent = message;
+    toast.classList.add('show');
+    clearTimeout(showErrorToast._t);
+    showErrorToast._t = setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
 async function equipSkin(skinId) {

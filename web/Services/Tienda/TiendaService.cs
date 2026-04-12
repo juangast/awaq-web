@@ -40,12 +40,13 @@ public class TiendaService : ITiendaService
     {
         var payload = new { postulant_id = postulantId, skin_id = skinId };
         var response = await _httpClient.PostAsJsonAsync("skins/buy", payload);
-        response.EnsureSuccessStatusCode();
-
         var json = await response.Content.ReadAsStringAsync();
         using var doc = JsonDocument.Parse(json);
-        var remaining = doc.RootElement.GetProperty("remaining_coins").GetInt32();
 
+        if (!response.IsSuccessStatusCode)
+            throw new Exception(doc.RootElement.GetProperty("error").GetString());
+
+        var remaining = doc.RootElement.GetProperty("remaining_coins").GetInt32();
         return new CoinsViewModel { coins = remaining };
     }
 

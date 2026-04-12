@@ -35,17 +35,30 @@ public class TiendaController : Controller
         return Json(coins);
     }
 
-    public record BuySkinRequest(int skin_id);
+    public class BuySkinRequest
+    {
+        public int skin_id { get; set; }
+    }
 
     [HttpPost]
     public async Task<IActionResult> BuySkin([FromBody] BuySkinRequest req)
     {
         var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
-        var coins = await _tiendaService.BuySkin(postulantId, req.skin_id);
-        return Json(coins);
+        try
+        {
+            var coins = await _tiendaService.BuySkin(postulantId, req.skin_id);
+            return Json(coins);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
     }
 
-    public record EquipSkinRequest(int skin_id);
+    public class EquipSkinRequest
+    {
+        public int skin_id { get; set; }
+    }
 
     [HttpPost]
     public async Task<IActionResult> EquipSkin([FromBody] EquipSkinRequest req)

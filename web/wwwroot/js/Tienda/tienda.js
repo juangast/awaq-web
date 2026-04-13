@@ -1,5 +1,8 @@
 let currentCoins = 0;
 const skinsById = {};
+let purchaseToastTimer;
+let errorToastTimer;
+let equipToastTimer;
 
 async function loadSkins() {
     const grid = document.getElementById('tienda-grid');
@@ -95,8 +98,8 @@ function showPurchaseToast() {
     const toast = document.getElementById('tienda-toast');
     if (!toast) return;
     toast.classList.add('show');
-    clearTimeout(showPurchaseToast._t);
-    showPurchaseToast._t = setTimeout(() => toast.classList.remove('show'), 2000);
+    clearTimeout(purchaseToastTimer);
+    purchaseToastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
 }
 
 function showErrorToast(message) {
@@ -104,8 +107,8 @@ function showErrorToast(message) {
     if (!toast) return;
     document.getElementById('tienda-error-msg').textContent = message;
     toast.classList.add('show');
-    clearTimeout(showErrorToast._t);
-    showErrorToast._t = setTimeout(() => toast.classList.remove('show'), 2500);
+    clearTimeout(errorToastTimer);
+    errorToastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
 async function equipSkin(skinId) {
@@ -125,6 +128,15 @@ async function equipSkin(skinId) {
     });
     if (skinsById[skinId]) skinsById[skinId].equipped = 1;
     refreshAffordability();
+    showEquipToast();
+}
+
+function showEquipToast() {
+    const toast = document.getElementById('tienda-equip-toast');
+    if (!toast) return;
+    toast.classList.add('show');
+    clearTimeout(equipToastTimer);
+    equipToastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
 }
 
 async function init() {

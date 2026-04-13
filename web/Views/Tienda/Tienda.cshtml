@@ -1,8 +1,12 @@
+@model web.Models.TiendaViewModel
 @{
     ViewData["Title"] = "Tienda";
+    var toast = TempData["Toast"] as string;
+    var toastMessage = TempData["ToastMessage"] as string;
 }
 
 <link rel="stylesheet" href="~/css/tienda.css" asp-append-version="true" />
+
 
 <div class="tienda-header position-relative text-center">
     <h1 class="display-4">Tienda</h1>
@@ -10,27 +14,92 @@
     <div class="card tienda-card">
         <div class="card-body">
             <span class="coin-icon">S</span>
-            <h5 class="card-text"><span id="coins-amount">0</span> monedas</h5>
+            <h5 class="card-text">@Model.Coins monedas</h5>
         </div>
     </div>
 
-    <div class="tienda-grid" id="tienda-grid">
+    <div class="tienda-grid">
+        @foreach (var skin in Model.Skins)
+        {
+            <div class="tienda-item">
+                <div class="tienda-item-img">
+                    <img src="~/img/tienda/@skin.image_url" alt="@skin.name" />
+                </div>
+                <h3 class="tienda-item-name">@skin.name</h3>
+                <div class="tienda-item-price">
+                    <span class="coin-icon">S</span>
+                    <span>@skin.price</span>
+                </div>
+
+                @if (skin.equipped == 1)
+                {
+                    <button class="tienda-item-btn equipped" disabled>Equipado</button>
+                }
+                else if (skin.owned == 1)
+                {
+                    <a class="tienda-item-btn owned"
+                       asp-action="Tienda"
+                       asp-route-confirm="equip"
+                       asp-route-skinId="@skin.skin_id">Comprado</a>
+                }
+                else if (skin.price > Model.Coins)
+                {
+                    <button class="tienda-item-btn locked" disabled>
+                        <span class="lock-icon">🔒</span>No te alcanza
+                    </button>
+                }
+                else
+                {
+                    <a class="tienda-item-btn"
+                       asp-action="Tienda"
+                       asp-route-confirm="buy"
+                       asp-route-skinId="@skin.skin_id">Comprar</a>
+                }
+            </div>
+        }
     </div>
 
-    <div id="tienda-toast" class="tienda-toast">
-        <span>Se ha realizado tu compra</span>
-        <i class="fa-solid fa-circle-check"></i>
-    </div>
+    @if (Model.PendingAction != null && Model.PendingSkinId != null)
+    {
+        var isBuy = Model.PendingAction == "buy";
+        var postAction = isBuy ? "BuySkin" : "EquipSkin";
+        var title = isBuy ? "¿Confirmas comprar esta skin?" : "¿Confirmas equipar esta skin?";
 
-    <div id="tienda-equip-toast" class="tienda-toast">
-        <span>La skin fue equipada</span>
-    </div>
+        <div class="tienda-confirm-backdrop">
+            <div class="tienda-confirm">
+                <h3>@title</h3>
+                <div class="tienda-confirm-actions">
+                    <a class="tienda-item-btn locked" asp-action="Tienda">No</a>
+                    <form asp-action="@postAction" method="post">
+                        <input type="hidden" name="skinId" value="@Model.PendingSkinId" />
+                        <button type="submit" class="tienda-item-btn">Sí</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
 
-    <div id="tienda-error-toast" class="tienda-toast">
-        <span id="tienda-error-msg">Error</span>
-        <i class="fa-solid fa-circle-xmark"></i>
-    </div>
-
+    @if (toast == "purchase")
+    {
+        <div id="tienda-toast" class="tienda-toast" data-autoshow="2000">
+            <span>Se ha realizado tu compra</span>
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+    }
+    else if (toast == "equip")
+    {
+        <div id="tienda-toast" class="tienda-toast" data-autoshow="2000">
+            <span>La skin fue equipada</span>
+        </div>
+    }
+    else if (toast == "error")
+    {
+        <div id="tienda-toast" class="tienda-toast" data-autoshow="2500">
+            <span>@(toastMessage ?? "Error")</span>
+            <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+    }
 </div>
 
-<script src="~/js/Tienda/tienda.js"></script>
+<script src="~/js/Tienda/tienda.js" asp-append-version="true"></script>
+

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using web.Services;
 using web.Models;
 using System.Runtime.CompilerServices;
+using System.Net;
 
 namespace web.Controllers;
 
@@ -22,13 +23,14 @@ public class DashboardController : Controller {
 
     public async Task<IActionResult> Progress(){
 
-        var userId = HttpContext.Session.GetString("idUsuario");
+        var userId = HttpContext.Session.GetInt32("idUsuario");
 
         if(userId == null) return RedirectToAction("Login","Login");
         
         var username = HttpContext.Session.GetString("username");
+        var picturePath = HttpContext.Session.GetString("picturePath");
 
-        UserProgressViewModel progress = await _userProgress.GetBySession(userId, username);
+        UserProgressViewModel progress = await _userProgress.GetBySession(userId.Value, username!, picturePath!);
 
         return View(progress);
     }

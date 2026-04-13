@@ -11,5 +11,5 @@ public interface IUserProgressService {
     /// <summary>
     /// Returns a "Promise" that retrieves an user's progress on resolution.
     /// </summary>
-    Task<UserProgressViewModel> GetBySession(string id, string username);
+    Task<UserProgressViewModel> GetBySession(int id, string username, string picturePath);
 }

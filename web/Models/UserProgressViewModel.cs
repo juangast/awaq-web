@@ -1,3 +1,4 @@
+using System.Globalization;
 using web.Models;
 
 namespace web.Models;
@@ -8,17 +9,16 @@ namespace web.Models;
 /// </summary>
 public class UserProgressViewModel {
     public string? UserName { get; set; }
-    public int Points { get; set; }
     public string PicturePath { get; set; }
     public List<MinigameViewModel> Minigames { get; set; } = new();
-
+ 
     private float GetTotalPercentage(){
 
         if(Minigames.Count == 0) return 0;
 
         var percentages = Minigames
-            .Where(m => m.PercentageCompleted.HasValue)
-            .Select(m => (float)m.PercentageCompleted!.Value);
+            .Where(m => m.PercentageCompleted() > 0)
+            .Select(m => m.PercentageCompleted());
 
         if(!percentages.Any()) return 0;
 
@@ -37,8 +37,8 @@ public class UserProgressViewModel {
     /// minigame which is present on the list.
     /// </summary>
     /// <returns>A string (ex. "50%")</returns>
-    public string TotalPercentageAsString(){
-        return $"{GetTotalPercentage():0.##}%";
+     public string TotalPercentageAsString(){
+        return GetTotalPercentage().ToString("0.#", CultureInfo.InvariantCulture) + "%";
     }
 
     /// <summary>   
@@ -53,5 +53,9 @@ public class UserProgressViewModel {
         int minutes = (int)((hours - h) * 60);
 
         return $"{h} h, {minutes} min";
+    }
+
+    public int Points(){
+        return Minigames.Sum(m => m.Current) * 10;
     }
 }

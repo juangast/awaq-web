@@ -23,6 +23,7 @@ public class LoginController : Controller
                 int idUsuario = 1;
 
                 HttpContext.Session.SetString("username",usr.Username);
+                HttpContext.Session.SetString("picturePath","student2.webp");
                 HttpContext.Session.SetInt32("idUsuario",idUsuario);
 
                 return RedirectToAction("Index", "Home");

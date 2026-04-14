@@ -28,7 +28,6 @@ public class PostulantService : IPostulantService
 
     public async Task<bool> UpdatePostulantProfile(int postulantId, PostulantViewModel model)
     {
-        // Separar el nombre completo inteligentemente
         var nombres = model.NombreCompleto.Split(' ', 2);
         var firstName = nombres[0];
         var lastName = nombres.Length > 1 ? nombres[1] : "";

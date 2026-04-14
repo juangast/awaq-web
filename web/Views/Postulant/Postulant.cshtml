@@ -80,7 +80,7 @@
 
                     <div class="mb-4">
                         <label class="form-label">Fecha de nacimiento</label>
-                        <input asp-for="FechaNacimiento" type="date" class="awaq-input" />
+                        <input asp-for="FechaNacimiento" type="date" class="awaq-input" max="@DateTime.Now.ToString("yyyy-MM-dd")" />
                         <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
                     </div>
 
@@ -110,7 +110,6 @@
         async function cargarCiudades(countryId) {
             const selectCiudad = document.getElementById("selectCiudad");
             
-            // Limpiamos las ciudades anteriores
             selectCiudad.innerHTML = '<option value="" disabled selected>Ciudad</option>';
 
             if (!countryId) return;
@@ -126,7 +125,6 @@
                     selectCiudad.appendChild(opcion);
                 });
 
-                // Magia: Si el C# nos manda que ya teníamos una ciudad guardada, la auto-seleccionamos
                 const ciudadCargada = '@Model.CityId';
                 if (ciudadCargada) {
                     selectCiudad.value = ciudadCargada;
@@ -137,7 +135,6 @@
             }
         }
 
-        // Si la vista llega con un país ya elegido (desde la BD), cargamos sus ciudades
         const selectPais = document.getElementById("selectPais");
         if (selectPais && selectPais.value) {
             cargarCiudades(selectPais.value);

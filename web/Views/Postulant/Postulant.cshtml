@@ -92,7 +92,7 @@
 
                     <div class="row g-3 mt-2">
                         <div class="col-md-6">
-                            <button type="reset" class="awaq-btn-outline" onclick="return confirm('¿Estás seguro de que deseas borrar los datos?');">Limpiar formulario</button>
+                            <button type="button" class="awaq-btn-outline" data-bs-toggle="modal" data-bs-target="#modalLimpiar">Limpiar formulario</button>
                         </div>
                         <div class="col-md-6">
                             <button type="submit" class="awaq-btn-submit">Postularme</button>
@@ -105,8 +105,32 @@
     </div>
 </div>
 
+<div class="modal fade" id="modalLimpiar" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>¿Limpiar formulario?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Se borrarán todos los datos ingresados.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmarLimpiar">Sí, limpiar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
     <script>
+        document.getElementById('btnConfirmarLimpiar').addEventListener('click', function () {
+            bootstrap.Modal.getInstance(document.getElementById('modalLimpiar')).hide();
+            document.querySelector('form').reset();
+            document.getElementById('selectCiudad').innerHTML = '<option value="" disabled selected>Ciudad</option>';
+        });
+
         async function cargarCiudades(countryId) {
             const selectCiudad = document.getElementById("selectCiudad");
             

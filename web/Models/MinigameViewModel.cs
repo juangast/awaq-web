@@ -1,3 +1,4 @@
+using System.Globalization;
 namespace web.Models;
 
 /// <summary>
@@ -7,8 +8,10 @@ namespace web.Models;
 public class MinigameViewModel {
     public string Name { get; init; }
     public string? Description { get; init; }
+    public int Points { get; init; }
+    public int Total { get; init; }
+    public int Current { get; init; }
     public float? HoursPlayed { get; init; }
-    public float? PercentageCompleted { get; init; }
 
     /// <summary>
     /// Retrieves the number of hours and minutes played
@@ -24,14 +27,18 @@ public class MinigameViewModel {
         return $"{hours} h, {minutes} min";
     }
 
+    public float PercentageCompleted(){
+
+        if(Total <= 0) return 100;
+
+        return (float)Current / (float)Total * 100;
+    }
+
     /// <summary>
     /// Retrieves the percentage completed
     /// as a string.
     /// </summary>
     public string PercentageCompletedAsString(){
-
-        if (PercentageCompleted == null) return "0%";
-
-        return $"{PercentageCompleted.Value:0.#}%";
+        return PercentageCompleted().ToString("0.#", CultureInfo.InvariantCulture) + "%";
     }
 }

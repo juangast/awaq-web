@@ -4,7 +4,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddScoped<IUserProgressService, MockUserProgressService>();
+builder.Services.AddScoped<IUserProgressService, HttpUserProgressService>();
+builder.Services.AddHttpClient<IUserProgressService, HttpUserProgressService>();
+
 
 builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 {

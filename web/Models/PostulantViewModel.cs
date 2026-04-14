@@ -6,7 +6,7 @@ namespace web.Models
     public class PostulantViewModel
     {
         [Required(ErrorMessage = "El nombre completo es obligatorio")]
-        [StringLength(100, ErrorMessage = "El nombre no puede exceder los 100 caracteres")]
+        [StringLength(50, ErrorMessage = "El nombre no puede exceder los 50 caracteres")]
         public string NombreCompleto { get; set; }
 
         [Required(ErrorMessage = "El correo electrónico es obligatorio")]

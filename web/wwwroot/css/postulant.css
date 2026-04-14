@@ -66,7 +66,8 @@
     font-size: 1rem;
 }
 
-.awaq-input, .awaq-select {
+.awaq-input,
+.awaq-select {
     background-color: #ffffff;
     border: 1px solid #7EA87E;
     border-radius: 6px;
@@ -92,7 +93,8 @@
     color: #111;
 }
 
-.awaq-input:focus, .awaq-select:focus {
+.awaq-input:focus,
+.awaq-select:focus {
     border-color: var(--secondary-impact-color);
     outline: none;
     box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
@@ -119,8 +121,8 @@
 }
 
 .awaq-btn-outline:hover {
-    background-color: #dadada;
-    color: #111;
+    background-color: #ffeded;
+    color: #d9534f;
 }
 
 .awaq-btn-submit {

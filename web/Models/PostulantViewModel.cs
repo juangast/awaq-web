@@ -13,10 +13,10 @@ namespace web.Models
         public string CorreoElectronico { get; set; }
 
         [Required(ErrorMessage = "Seleccionar el país es obligatorio")]
-        public string Pais { get; set; }
+        public int? CountryId { get; set; }
 
         [Required(ErrorMessage = "Seleccionar la ciudad es obligatoria")]
-        public string Ciudad { get; set; }
+        public int? CityId { get; set; }
 
         [Required(ErrorMessage = "Se requiere la fecha de nacimiento")]
         [DataType(DataType.Date)]

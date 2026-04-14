@@ -16,9 +16,14 @@ builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
 });
 
+builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
+{
+    client.BaseAddress = new Uri("http://127.0.0.1:5050/");
+});
+
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromSeconds(10);
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });

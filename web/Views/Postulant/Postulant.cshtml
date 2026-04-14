@@ -8,7 +8,6 @@
 }
 
 <div class="container text-center mt-4">
-    <!-- Hero Section -->
     <h1 class="postulant-hero-title">Bienvenido a Awaq</h1>
     <div class="row justify-content-center">
         <div class="col-md-9 col-lg-7">
@@ -20,77 +19,77 @@
         </div>
     </div>
 
-    <!-- Form Section Title -->
     <h2 class="postulant-section-title">Postúlate</h2>
     <p class="postulant-hero-text pb-2 mb-0" style="font-weight: 500;">Forma parte de nuestro programa de estaciones biológicas</p>
 
-    <!-- Form Section -->
     <div class="row justify-content-center text-start">
         <div class="col-md-8 col-lg-7">
             <div class="postulant-form-card">
                 
-                <!-- Info Alert -->
-                <div class="info-alert-box">
+                @if (TempData["Confirmacion"] != null)
+                {
+                    <div style="background-color: #eff6ff; color: #1e3a8a; border: 2px solid #bfdbfe; padding: 4rem 2rem; border-radius: 16px; text-align: center;">
+                        <i class="fa-solid fa-circle-check" style="font-size: 5rem; color: #3b82f6; margin-bottom: 1.5rem;"></i>
+                        <h2 style="font-weight: 700; font-size: 2rem; margin-bottom: 1rem;">¡Postulación Exitosa!</h2>
+                        <h5 style="font-size: 1.2rem; font-weight: 400; line-height: 1.5; margin: 0;">@TempData["Confirmacion"]</h5>
+                    </div>
+                }
+                else
+                {
+                    <div class="info-alert-box">
                     <i class="fa-solid fa-circle-info info-alert-icon"></i>
                     <span>Se ha cargado tu <strong>información</strong>. Puedes editar los campos antes de postularte.</span>
                 </div>
 
                 <form asp-action="Postulant" asp-controller="Postulant" method="post">
-                    
-                    <!-- Nombre Completo -->
                     <div class="mb-4">
                         <label class="form-label">Nombre completo</label>
                         <input asp-for="NombreCompleto" class="awaq-input" />
                         <span asp-validation-for="NombreCompleto" class="text-danger"></span>
                     </div>
 
-                    <!-- Correo electrónico -->
                     <div class="mb-4">
                         <label class="form-label">Correo electrónico</label>
                         <input asp-for="CorreoElectronico" type="email" class="awaq-input" />
                         <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
                     </div>
 
-                    <!-- Residencia -->
                     <div class="mb-4">
                         <label class="form-label">Lugar de residencia</label>
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <select asp-for="Pais" class="awaq-select">
+                                <select asp-for="CountryId" id="selectPais" class="awaq-select" onchange="cargarCiudades(this.value)">
                                     <option value="" disabled selected>País</option>
-                                    <option value="Mexico">México</option>
-                                    <option value="Colombia">Colombia</option>
-                                    <option value="Peru">Perú</option>
+                                    @if(ViewBag.Paises != null) {
+                                        foreach (var pais in ViewBag.Paises)
+                                        {
+                                            <option value="@pais.country_id">@pais.name</option>
+                                        }
+                                    }
                                 </select>
-                                <span asp-validation-for="Pais" class="text-danger"></span>
+                                <span asp-validation-for="CountryId" class="text-danger"></span>
                             </div>
                             <div class="col-md-6">
-                                <select asp-for="Ciudad" class="awaq-select">
+                                <select asp-for="CityId" id="selectCiudad" class="awaq-select">
                                     <option value="" disabled selected>Ciudad</option>
-                                    <option value="Monterrey">Monterrey</option>
-                                    <option value="CDMX">CDMX</option>
-                                    <option value="Bogota">Bogotá</option>
                                 </select>
-                                <span asp-validation-for="Ciudad" class="text-danger"></span>
+                                <span asp-validation-for="CityId" class="text-danger"></span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Fecha de nacimiento -->
                     <div class="mb-4">
                         <label class="form-label">Fecha de nacimiento</label>
                         <input asp-for="FechaNacimiento" type="date" class="awaq-input" />
                         <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
                     </div>
 
-                    <!-- Telefono -->
                     <div class="mb-5">
-                        <label class="form-label">Numero de telefono</label>
+                        <label class="form-label">Número de teléfono</label>
                         <input asp-for="Telefono" class="awaq-input" placeholder="+52 81 1234 5678" />
                         <span asp-validation-for="Telefono" class="text-danger"></span>
                     </div>
 
-                    <!-- Botones -->
                     <div class="row g-3 mt-2">
                         <div class="col-md-6">
                             <button type="reset" class="awaq-btn-outline">Limpiar formulario</button>
@@ -100,7 +99,48 @@
                         </div>
                     </div>
                 </form>
+                }
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        async function cargarCiudades(countryId) {
+            const selectCiudad = document.getElementById("selectCiudad");
+            
+            // Limpiamos las ciudades anteriores
+            selectCiudad.innerHTML = '<option value="" disabled selected>Ciudad</option>';
+
+            if (!countryId) return;
+
+            try {
+                const respuesta = await fetch(`http://127.0.0.1:5050/ciudades/${countryId}`);
+                const ciudades = await respuesta.json();
+
+                ciudades.forEach(c => {
+                    const opcion = document.createElement("option");
+                    opcion.value = c.city_id;
+                    opcion.textContent = c.name;
+                    selectCiudad.appendChild(opcion);
+                });
+
+                // Magia: Si el C# nos manda que ya teníamos una ciudad guardada, la auto-seleccionamos
+                const ciudadCargada = '@Model.CityId';
+                if (ciudadCargada) {
+                    selectCiudad.value = ciudadCargada;
+                }
+
+            } catch (error) {
+                console.error("Error cargando ciudades:", error);
+            }
+        }
+
+        // Si la vista llega con un país ya elegido (desde la BD), cargamos sus ciudades
+        const selectPais = document.getElementById("selectPais");
+        if (selectPais && selectPais.value) {
+            cargarCiudades(selectPais.value);
+        }
+    </script>
+}

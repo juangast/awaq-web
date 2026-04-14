@@ -1,36 +1,76 @@
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using web.Models;
+using web.Services;
 
-namespace web.Controllers
+namespace web.Controllers;
+
+public class PostulantController : Controller
 {
-    public class PostulantController : Controller
+    private readonly IPostulantService _postulantService;
+
+    public PostulantController(IPostulantService postulantService)
     {
-        [HttpGet]
-        public IActionResult Postulant()
-        {
-            // Simulamos la carga de datos del usuario, pero dejamos la ciudad vacía
-            // tal y como fue solicitado por tu profesora.
-            var model = new PostulantViewModel
-            {
-                NombreCompleto = "Juan Pérez García",
-                CorreoElectronico = "juan.perez@ejemplo.com",
-                Pais = "Mexico",
-                Ciudad = "", // Queda vacío
-                FechaNacimiento = new System.DateTime(2005, 5, 24),
-                Telefono = "+52 81 1234 5678"
-            };
+        _postulantService = postulantService;
+    }
 
-            return View(model);
-        }
+    public async Task<IActionResult> Postulant()
+    {
+        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
 
-        [HttpPost]
-        public IActionResult Postulant(PostulantViewModel model)
+        var datos = await _postulantService.GetPostulantById(postulantId);
+        var paises = await _postulantService.GetAllCountries();
+
+        var model = new PostulantViewModel();
+
+        if (datos != null)
         {
-            if (ModelState.IsValid)
+            model.NombreCompleto = $"{datos.first_name} {datos.last_name}";
+            model.CorreoElectronico = datos.email;
+            model.Telefono = datos.phone_number;
+            model.CountryId = datos.country_id;
+            model.CityId = datos.city_id;
+
+            if (DateTime.TryParse(datos.birth_date, out var fecha))
             {
-                return RedirectToAction("Postulant");
+                model.FechaNacimiento = fecha;
             }
-            return View(model);
         }
+
+        ViewBag.Paises = paises;
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Postulant(PostulantViewModel model)
+    {
+        var paises = await _postulantService.GetAllCountries();
+        
+        if (ModelState.IsValid)
+        {
+            var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
+
+            if (model.CityId.HasValue)
+            {
+                var exito = await _postulantService.UpdatePostulantProfile(postulantId, model);
+                
+                if (exito)
+                {
+                    TempData["Confirmacion"] = "Tu postulación ha sido enviada con éxito. Pronto nos pondremos en contacto contigo.";
+                    return RedirectToAction("Postulant");
+                }
+                
+                ModelState.AddModelError(string.Empty, "Hubo un error de conexión al actualizar la ciudad.");
+            }
+        }
+
+        ViewBag.Paises = paises; 
+        return View(model);
+    }
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

@@ -28,13 +28,15 @@
                 
                 @if (TempData["Confirmacion"] != null)
                 {
-                    <div class="alert-success-box">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>@TempData["Confirmacion"]</span>
+                    <div style="background-color: #eff6ff; color: #1e3a8a; border: 2px solid #bfdbfe; padding: 4rem 2rem; border-radius: 16px; text-align: center;">
+                        <i class="fa-solid fa-circle-check" style="font-size: 5rem; color: #3b82f6; margin-bottom: 1.5rem;"></i>
+                        <h2 style="font-weight: 700; font-size: 2rem; margin-bottom: 1rem;">¡Postulación Exitosa!</h2>
+                        <h5 style="font-size: 1.2rem; font-weight: 400; line-height: 1.5; margin: 0;">@TempData["Confirmacion"]</h5>
                     </div>
                 }
-
-                <div class="info-alert-box">
+                else
+                {
+                    <div class="info-alert-box">
                     <i class="fa-solid fa-circle-info info-alert-icon"></i>
                     <span>Se ha cargado tu <strong>información</strong>. Puedes editar los campos antes de postularte.</span>
                 </div>
@@ -56,22 +58,22 @@
                         <label class="form-label">Lugar de residencia</label>
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <select asp-for="Pais" class="awaq-select">
+                                <select asp-for="CountryId" id="selectPais" class="awaq-select" onchange="cargarCiudades(this.value)">
                                     <option value="" disabled selected>País</option>
-                                    <option value="Mexico">México</option>
-                                    <option value="Colombia">Colombia</option>
-                                    <option value="Peru">Perú</option>
+                                    @if(ViewBag.Paises != null) {
+                                        foreach (var pais in ViewBag.Paises)
+                                        {
+                                            <option value="@pais.country_id">@pais.name</option>
+                                        }
+                                    }
                                 </select>
-                                <span asp-validation-for="Pais" class="text-danger"></span>
+                                <span asp-validation-for="CountryId" class="text-danger"></span>
                             </div>
                             <div class="col-md-6">
-                                <select asp-for="Ciudad" class="awaq-select">
+                                <select asp-for="CityId" id="selectCiudad" class="awaq-select">
                                     <option value="" disabled selected>Ciudad</option>
-                                    <option value="Monterrey">Monterrey</option>
-                                    <option value="CDMX">CDMX</option>
-                                    <option value="Bogota">Bogotá</option>
                                 </select>
-                                <span asp-validation-for="Ciudad" class="text-danger"></span>
+                                <span asp-validation-for="CityId" class="text-danger"></span>
                             </div>
                         </div>
                     </div>
@@ -97,7 +99,48 @@
                         </div>
                     </div>
                 </form>
+                }
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        async function cargarCiudades(countryId) {
+            const selectCiudad = document.getElementById("selectCiudad");
+            
+            // Limpiamos las ciudades anteriores
+            selectCiudad.innerHTML = '<option value="" disabled selected>Ciudad</option>';
+
+            if (!countryId) return;
+
+            try {
+                const respuesta = await fetch(`http://127.0.0.1:5050/ciudades/${countryId}`);
+                const ciudades = await respuesta.json();
+
+                ciudades.forEach(c => {
+                    const opcion = document.createElement("option");
+                    opcion.value = c.city_id;
+                    opcion.textContent = c.name;
+                    selectCiudad.appendChild(opcion);
+                });
+
+                // Magia: Si el C# nos manda que ya teníamos una ciudad guardada, la auto-seleccionamos
+                const ciudadCargada = '@Model.CityId';
+                if (ciudadCargada) {
+                    selectCiudad.value = ciudadCargada;
+                }
+
+            } catch (error) {
+                console.error("Error cargando ciudades:", error);
+            }
+        }
+
+        // Si la vista llega con un país ya elegido (desde la BD), cargamos sus ciudades
+        const selectPais = document.getElementById("selectPais");
+        if (selectPais && selectPais.value) {
+            cargarCiudades(selectPais.value);
+        }
+    </script>
+}

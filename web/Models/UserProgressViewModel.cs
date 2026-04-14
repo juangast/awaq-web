@@ -56,6 +56,6 @@ public class UserProgressViewModel {
     }
 
     public int Points(){
-        return Minigames.Sum(m => m.Current) * 10;
+        return Minigames.Sum(m => m.Points);
     }
 }

@@ -8,6 +8,7 @@ namespace web.Models;
 public class MinigameViewModel {
     public string Name { get; init; }
     public string? Description { get; init; }
+    public int Points { get; init; }
     public int Total { get; init; }
     public int Current { get; init; }
     public float? HoursPlayed { get; init; }

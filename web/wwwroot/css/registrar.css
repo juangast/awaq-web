@@ -87,3 +87,28 @@
     color: #d9534f;
     margin-left: 2px;
 }
+
+.btn-salir-terminos {
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    padding: 10px 40px;
+    font-weight: 600;
+    min-width: 140px;
+}
+
+.btn-salir-terminos:hover,
+.btn-salir-terminos:focus {
+    background-color: #c9302c;
+    color: #fff;
+}
+
+#terminosModal .modal-content {
+    border-radius: 12px;
+}
+
+#terminosModal .modal-body {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}

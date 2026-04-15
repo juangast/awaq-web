@@ -1,0 +1,165 @@
+@model UsuarioRegistro
+@{
+    ViewData["Title"] = "Registrar";
+}
+<link rel="stylesheet" href="~/css/registrar.css" />
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="registrar-card">
+                <form method="post" asp-controller="Registrar" asp-action="Registrar" novalidate>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Nombre" class="form-label">Nombre(s)</label>
+                            <input asp-for="Nombre" class="form-control" placeholder="Juan" />
+                            <span asp-validation-for="Nombre" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Apellidos" class="form-label">Apellidos</label>
+                            <input asp-for="Apellidos" class="form-control" placeholder="Pérez García" />
+                            <span asp-validation-for="Apellidos" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="CorreoElectronico" class="form-label">Correo electrónico</label>
+                            <input asp-for="CorreoElectronico" type="email" class="form-control" placeholder="juan.perez@ejemplo.com" />
+                            <div class="form-text text-success">El correo es válido</div>
+                            <span asp-validation-for="CorreoElectronico" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label">Contraseña</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+                            <div class="form-text text-success">La contraseña cumple los requisitos</div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label">Confirmar contraseña</label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="••••••••" />
+                            <div class="form-text text-success">Las contraseñas coinciden</div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label asp-for="NombreUsuario" class="form-label">Nombre de usuario</label>
+                            <input asp-for="NombreUsuario" class="form-control" placeholder="juanperez" />
+                            <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="FechaNacimiento" class="form-label">Fecha de nacimiento</label>
+                            <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                            <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="TipoUsuario" class="form-label">Tipo de usuario</label>
+                            <select asp-for="TipoUsuario" class="form-select">
+                                <option value="Voluntario" selected>Voluntario</option>
+                                <option value="Investigador">Investigador</option>
+                                <option value="Estudiante">Estudiante</option>
+                                <option value="Colaborador">Colaborador</option>
+                            </select>
+                            <span asp-validation-for="TipoUsuario" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label asp-for="Pais" class="form-label">País de residencia</label>
+                            <select asp-for="Pais" class="form-select">
+                                <option value="México" selected>México</option>
+                                <option value="Colombia">Colombia</option>
+                                <option value="Argentina">Argentina</option>
+                                <option value="Chile">Chile</option>
+                                <option value="Perú">Perú</option>
+                                <option value="España">España</option>
+                            </select>
+                            <span asp-validation-for="Pais" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Telefono" class="form-label">Número de teléfono</label>
+                            <input asp-for="Telefono" class="form-control" placeholder="+52 81 1234 5678" />
+                            <span asp-validation-for="Telefono" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="Ocupacion" class="form-label">Ocupación</label>
+                            <select asp-for="Ocupacion" class="form-select">
+                                <option value="Estudiante" selected>Estudiante</option>
+                                <option value="Profesionista">Profesionista</option>
+                                <option value="Investigador">Investigador</option>
+                                <option value="Docente">Docente</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                            <span asp-validation-for="Ocupacion" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label class="form-label">
+                                Intereses <span class="text-muted small">(selecciona todos los que apliquen)</span>
+                            </label>
+                            <div class="intereses-group">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Medio ambiente" id="interes-medio-ambiente" />
+                                    <label class="form-check-label" for="interes-medio-ambiente">Medio ambiente</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Animales" id="interes-animales" />
+                                    <label class="form-check-label" for="interes-animales">Animales</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Tecnología" id="interes-tecnologia" />
+                                    <label class="form-check-label" for="interes-tecnologia">Tecnología</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Educación" id="interes-educacion" />
+                                    <label class="form-check-label" for="interes-educacion">Educación</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="ComoTeEnteraste" class="form-label">¿Cómo te enteraste de AWAQ?</label>
+                            <select asp-for="ComoTeEnteraste" class="form-select">
+                                <option value="Redes sociales" selected>Redes sociales</option>
+                                <option value="Amigo o familiar">Amigo o familiar</option>
+                                <option value="Escuela">Escuela</option>
+                                <option value="Evento">Evento</option>
+                                <option value="Internet">Internet</option>
+                            </select>
+                            <span asp-validation-for="ComoTeEnteraste" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-check mt-4">
+                        <input asp-for="AceptaTerminos" class="form-check-input" />
+                        <label asp-for="AceptaTerminos" class="form-check-label">
+                            Acepto los <a href="#">términos y condiciones de privacidad</a>
+                        </label>
+                        <div>
+                            <span asp-validation-for="AceptaTerminos" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-crear-cuenta w-100 mt-4">Crear cuenta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

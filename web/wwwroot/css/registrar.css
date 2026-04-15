@@ -1,0 +1,51 @@
+.registrar-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2rem 2.25rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.registrar-card .form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+}
+
+.registrar-card .form-control,
+.registrar-card .form-select {
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #d7d7d7;
+}
+
+.registrar-card .form-control:focus,
+.registrar-card .form-select:focus {
+    border-color: #2f7a3a;
+    box-shadow: 0 0 0 0.15rem rgba(47, 122, 58, 0.15);
+}
+
+.intereses-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+.intereses-group .form-check-input:checked {
+    background-color: #2f7a3a;
+    border-color: #2f7a3a;
+}
+
+.btn-crear-cuenta {
+    background: #2f7a3a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.btn-crear-cuenta:hover {
+    background: #256030;
+    color: #fff;
+}

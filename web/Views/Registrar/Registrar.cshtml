@@ -14,7 +14,16 @@
     <div class="row justify-content-center">
         <div class="col-lg-8 col-md-10">
             <div class="registrar-card">
+                @if (TempData["RegistrarSuccess"] != null)
+                {
+                    <div class="alert alert-success" role="alert">@TempData["RegistrarSuccess"]</div>
+                }
+                @if (TempData["RegistrarError"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">@TempData["RegistrarError"]</div>
+                }
                 <form method="post" asp-controller="Registrar" asp-action="Registrar" novalidate>
+                    @Html.AntiForgeryToken()
 
                     <div class="row g-3">
                         <div class="col-md-6">

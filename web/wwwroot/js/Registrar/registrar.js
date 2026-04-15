@@ -1,4 +1,28 @@
 (function () {
+    const pwd = document.getElementById('Password');
+    const confirmPwd = document.getElementById('ConfirmPassword');
+    const matchHint = document.getElementById('password-match-hint');
+    if (pwd && confirmPwd && matchHint) {
+        const update = () => {
+            if (!pwd.value || !confirmPwd.value) {
+                matchHint.style.display = 'none';
+                return;
+            }
+            matchHint.style.display = '';
+            if (pwd.value === confirmPwd.value) {
+                matchHint.textContent = 'Las contraseñas coinciden';
+                matchHint.classList.add('text-success');
+                matchHint.classList.remove('text-danger');
+            } else {
+                matchHint.textContent = 'Las contraseñas no coinciden';
+                matchHint.classList.add('text-danger');
+                matchHint.classList.remove('text-success');
+            }
+        };
+        pwd.addEventListener('input', update);
+        confirmPwd.addEventListener('input', update);
+    }
+
     const countrySel = document.getElementById('CountryId');
     const citySel = document.getElementById('CityId');
     if (!countrySel || !citySel) return;

@@ -10,14 +10,19 @@
 }
 <link rel="stylesheet" href="~/css/registrar.css" />
 
-<div class="container py-4">
+<div class="container registrar-container pb-4">
     <div class="row justify-content-center">
         <div class="col-lg-8 col-md-10">
+            <h1 class="registrar-title">Crea tu cuenta</h1>
+            @if (TempData["RegistrarSuccess"] != null)
+            {
+                <div class="success-banner" role="alert">
+                    <span class="check">✓</span>
+                    <span class="text">¡Cuenta creada correctamente!</span>
+                    <span class="check">✓</span>
+                </div>
+            }
             <div class="registrar-card">
-                @if (TempData["RegistrarSuccess"] != null)
-                {
-                    <div class="alert alert-success" role="alert">@TempData["RegistrarSuccess"]</div>
-                }
                 @if (TempData["RegistrarError"] != null)
                 {
                     <div class="alert alert-danger" role="alert">@TempData["RegistrarError"]</div>
@@ -27,12 +32,12 @@
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label asp-for="Nombre" class="form-label">Nombre(s)</label>
+                            <label asp-for="Nombre" class="form-label">Nombre(s) <span class="required-asterisk">*</span></label>
                             <input asp-for="Nombre" class="form-control" placeholder="Juan" />
                             <span asp-validation-for="Nombre" class="text-danger small"></span>
                         </div>
                         <div class="col-md-6">
-                            <label asp-for="Apellidos" class="form-label">Apellidos</label>
+                            <label asp-for="Apellidos" class="form-label">Apellidos <span class="required-asterisk">*</span></label>
                             <input asp-for="Apellidos" class="form-control" placeholder="Pérez García" />
                             <span asp-validation-for="Apellidos" class="text-danger small"></span>
                         </div>
@@ -40,44 +45,42 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="CorreoElectronico" class="form-label">Correo electrónico</label>
+                            <label asp-for="CorreoElectronico" class="form-label">Correo electrónico <span class="required-asterisk">*</span></label>
                             <input asp-for="CorreoElectronico" type="email" class="form-control" placeholder="juan.perez@ejemplo.com" />
-                            <div class="form-text text-success">El correo es válido</div>
                             <span asp-validation-for="CorreoElectronico" class="text-danger small"></span>
                         </div>
                     </div>
 
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
-                            <label asp-for="Password" class="form-label">Contraseña</label>
+                            <label asp-for="Password" class="form-label">Contraseña <span class="required-asterisk">*</span></label>
                             <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
-                            <div class="form-text text-success">La contraseña cumple los requisitos</div>
                             <span asp-validation-for="Password" class="text-danger small"></span>
                         </div>
                         <div class="col-md-6">
-                            <label asp-for="ConfirmPassword" class="form-label">Confirmar contraseña</label>
+                            <label asp-for="ConfirmPassword" class="form-label">Confirmar contraseña <span class="required-asterisk">*</span></label>
                             <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="••••••••" />
-                            <div class="form-text text-success">Las contraseñas coinciden</div>
+                            <div id="password-match-hint" class="form-text" style="display:none;"></div>
                             <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
                         </div>
                     </div>
 
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
-                            <label asp-for="NombreUsuario" class="form-label">Nombre de usuario</label>
+                            <label asp-for="NombreUsuario" class="form-label">Nombre de usuario <span class="required-asterisk">*</span></label>
                             <input asp-for="NombreUsuario" class="form-control" placeholder="juanperez" />
                             <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
                         </div>
                         <div class="col-md-6">
-                            <label asp-for="FechaNacimiento" class="form-label">Fecha de nacimiento</label>
-                            <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                            <label asp-for="FechaNacimiento" class="form-label">Fecha de nacimiento <span class="required-asterisk">*</span></label>
+                            <input asp-for="FechaNacimiento" type="date" class="form-control" value="2005-01-01" />
                             <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
                         </div>
                     </div>
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="UserTypeId" class="form-label">Tipo de usuario</label>
+                            <label asp-for="UserTypeId" class="form-label">Tipo de usuario <span class="required-asterisk">*</span></label>
                             <select asp-for="UserTypeId" class="form-select">
                                 <option value="">Selecciona un tipo</option>
                                 @foreach (var t in userTypes)
@@ -91,7 +94,7 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
-                            <label asp-for="CountryId" class="form-label">País de residencia</label>
+                            <label asp-for="CountryId" class="form-label">País de residencia <span class="required-asterisk">*</span></label>
                             <select asp-for="CountryId" id="CountryId" class="form-select">
                                 <option value="">Selecciona un país</option>
                                 @foreach (var c in countries)
@@ -102,7 +105,7 @@
                             <span asp-validation-for="CountryId" class="text-danger small"></span>
                         </div>
                         <div class="col-md-6">
-                            <label asp-for="Telefono" class="form-label">Número de teléfono</label>
+                            <label asp-for="Telefono" class="form-label">Número de teléfono <span class="required-asterisk">*</span></label>
                             <input asp-for="Telefono" class="form-control" placeholder="+52 81 1234 5678" />
                             <span asp-validation-for="Telefono" class="text-danger small"></span>
                         </div>
@@ -110,7 +113,7 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="CityId" class="form-label">Ciudad</label>
+                            <label asp-for="CityId" class="form-label">Ciudad <span class="required-asterisk">*</span></label>
                             <select asp-for="CityId" id="CityId" class="form-select" disabled
                                     data-cities-url="@Url.Action("GetCities", "Registrar")"
                                     data-placeholder-initial="Selecciona primero un país"
@@ -125,7 +128,7 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="OccupationId" class="form-label">Ocupación</label>
+                            <label asp-for="OccupationId" class="form-label">Ocupación <span class="required-asterisk">*</span></label>
                             <select asp-for="OccupationId" class="form-select">
                                 <option value="">Selecciona una ocupación</option>
                                 @foreach (var o in occupations)
@@ -157,7 +160,7 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="ComoTeEnteraste" class="form-label">¿Cómo te enteraste de AWAQ?</label>
+                            <label asp-for="ComoTeEnteraste" class="form-label">¿Cómo te enteraste de AWAQ? <span class="required-asterisk">*</span></label>
                             <select asp-for="ComoTeEnteraste" class="form-select">
                                 <option value="Redes sociales" selected>Redes sociales</option>
                                 <option value="Amigo o familiar">Amigo o familiar</option>
@@ -172,7 +175,7 @@
                     <div class="form-check mt-4">
                         <input asp-for="AceptaTerminos" class="form-check-input" />
                         <label asp-for="AceptaTerminos" class="form-check-label">
-                            Acepto los <a href="#">términos y condiciones de privacidad</a>
+                            Acepto los <a href="#">términos y condiciones de privacidad</a> <span class="required-asterisk">*</span>
                         </label>
                         <div>
                             <span asp-validation-for="AceptaTerminos" class="text-danger small"></span>

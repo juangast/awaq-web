@@ -2,35 +2,42 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using web.Models;
+using web.Services;
 
 namespace web.Controllers;
 
 public class LoginController : Controller
 {
+    private readonly ILoginServices _loginServices;
+
+    public LoginController(ILoginServices loginServices)
+    {
+        _loginServices = loginServices;
+    }
+
     public IActionResult Login()
     {
         return View();
     }
 
     [HttpPost]
-    public IActionResult Login(UsuarioLogin usr)
+    public async Task<IActionResult> Login(UsuarioLogin usr)
     {
         if (ModelState.IsValid)
         {
-            if (usr.Username == "Juan" && usr.Password == "123")
+            var idUsuario = await _loginServices.GetUserId(usr.Username,usr.Password);
+
+            if (idUsuario == -1)
             {
-
-                int idUsuario = 1;
-
+                ViewData["MensajeError"] = "Usuario o contraseña incorrecta";
+            }
+            else
+            {
                 HttpContext.Session.SetString("username",usr.Username);
                 HttpContext.Session.SetString("picturePath","student2.webp");
                 HttpContext.Session.SetInt32("idUsuario",idUsuario);
 
                 return RedirectToAction("Index", "Home");
-            }
-            else
-            {
-                ViewData["MensajeError"] = "Usuario o contraseña incorreta";
             }
         }
 

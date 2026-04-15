@@ -34,7 +34,10 @@ public class UsuarioRegistro
     public string TipoUsuario { get; set; }
 
     [Required(ErrorMessage = "Selecciona un país")]
-    public string Pais { get; set; }
+    public int CountryId { get; set; }
+
+    [Required(ErrorMessage = "Selecciona una ciudad")]
+    public int CityId { get; set; }
 
     [Required(ErrorMessage = "El número de teléfono es requerido")]
     public string Telefono { get; set; }

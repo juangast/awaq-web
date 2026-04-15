@@ -1,6 +1,7 @@
 @model UsuarioRegistro
 @{
     ViewData["Title"] = "Registrar";
+    var countries = ViewBag.Countries as List<web.Models.PaisResponseViewModel> ?? new List<web.Models.PaisResponseViewModel>();
 }
 <link rel="stylesheet" href="~/css/registrar.css" />
 
@@ -75,21 +76,37 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-md-6">
-                            <label asp-for="Pais" class="form-label">País de residencia</label>
-                            <select asp-for="Pais" class="form-select">
-                                <option value="México" selected>México</option>
-                                <option value="Colombia">Colombia</option>
-                                <option value="Argentina">Argentina</option>
-                                <option value="Chile">Chile</option>
-                                <option value="Perú">Perú</option>
-                                <option value="España">España</option>
+                            <label asp-for="CountryId" class="form-label">País de residencia</label>
+                            <select asp-for="CountryId" id="CountryId" class="form-select">
+                                <option value="">Selecciona un país</option>
+                                @foreach (var c in countries)
+                                {
+                                    <option value="@c.country_id">@c.name</option>
+                                }
                             </select>
-                            <span asp-validation-for="Pais" class="text-danger small"></span>
+                            <span asp-validation-for="CountryId" class="text-danger small"></span>
                         </div>
                         <div class="col-md-6">
                             <label asp-for="Telefono" class="form-label">Número de teléfono</label>
                             <input asp-for="Telefono" class="form-control" placeholder="+52 81 1234 5678" />
                             <span asp-validation-for="Telefono" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="Ciudad" class="form-label">Ciudad</label>
+                            <select asp-for="Ciudad" class="form-select">
+                                <option value="Ciudad de México" selected>Ciudad de México</option>
+                                <option value="Monterrey">Monterrey</option>
+                                <option value="Guadalajara">Guadalajara</option>
+                                <option value="Bogotá">Bogotá</option>
+                                <option value="Buenos Aires">Buenos Aires</option>
+                                <option value="Santiago">Santiago</option>
+                                <option value="Lima">Lima</option>
+                                <option value="Madrid">Madrid</option>
+                            </select>
+                            <span asp-validation-for="Ciudad" class="text-danger small"></span>
                         </div>
                     </div>
 

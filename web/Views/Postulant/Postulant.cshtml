@@ -41,7 +41,8 @@
                     <span>Se ha cargado tu <strong>información</strong>. Puedes editar los campos antes de postularte.</span>
                 </div>
 
-                <form asp-action="Postulant" asp-controller="Postulant" method="post">
+                <form id="formPostulacion" asp-action="Postulant" asp-controller="Postulant" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger fw-bold mb-3 text-center"></div>
                     <div class="mb-4">
                         <label class="form-label">Nombre completo</label>
                         <input asp-for="NombreCompleto" class="awaq-input" />
@@ -117,7 +118,25 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-danger" id="btnConfirmarLimpiar">Sí, limpiar</button>
+                <button type="reset" form="formPostulacion" class="btn btn-danger" data-bs-dismiss="modal">Sí, limpiar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalPostular" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fa-solid fa-circle-check text-success me-2"></i>Confirmar Postulación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                ¿Estás seguro de que deseas enviar tu postulación con estos datos?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" style="background-color: var(--secondary-impact-color); border: none;" id="btnConfirmarPostular">Sí, postularme</button>
             </div>
         </div>
     </div>
@@ -125,10 +144,18 @@
 
 @section Scripts {
     <script>
-        document.getElementById('btnConfirmarLimpiar').addEventListener('click', function () {
-            bootstrap.Modal.getInstance(document.getElementById('modalLimpiar')).hide();
-            document.querySelector('form').reset();
-            document.getElementById('selectCiudad').innerHTML = '<option value="" disabled selected>Ciudad</option>';
+        document.getElementById('formPostulacion').addEventListener('submit', function (e) {
+            if (!this.dataset.confirmed) {
+                e.preventDefault(); // Detiene el envío temporalmente
+                new bootstrap.Modal(document.getElementById('modalPostular')).show();
+            }
+        });
+
+        document.getElementById('btnConfirmarPostular').addEventListener('click', function () {
+            const form = document.getElementById('formPostulacion');
+            form.dataset.confirmed = 'true';
+            bootstrap.Modal.getInstance(document.getElementById('modalPostular')).hide();
+            form.submit();
         });
 
         async function cargarCiudades(countryId) {
@@ -139,7 +166,7 @@
             if (!countryId) return;
 
             try {
-                const respuesta = await fetch(`http://127.0.0.1:5050/ciudades/${countryId}`);
+                const respuesta = await fetch(`/Postulant/GetCiudades?countryId=${countryId}`);
                 const ciudades = await respuesta.json();
 
                 ciudades.forEach(c => {

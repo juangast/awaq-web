@@ -1,0 +1,193 @@
+@model UsuarioRegistro
+@{
+    ViewData["Title"] = "Registrar";
+    var countries = ViewBag.Countries as List<web.Models.PaisResponseViewModel> ?? new List<web.Models.PaisResponseViewModel>();
+    var userTypes = ViewBag.UserTypes as List<web.Models.TipoUsuarioResponseViewModel> ?? new List<web.Models.TipoUsuarioResponseViewModel>();
+    var occupations = ViewBag.Occupations as List<web.Models.OcupacionResponseViewModel> ?? new List<web.Models.OcupacionResponseViewModel>();
+    var interests = ViewBag.Interests as List<web.Models.InteresResponseViewModel> ?? new List<web.Models.InteresResponseViewModel>();
+    var textInfo = System.Globalization.CultureInfo.GetCultureInfo("es-MX").TextInfo;
+    string Titlecase(string? s) => string.IsNullOrEmpty(s) ? "" : textInfo.ToTitleCase(s);
+}
+<link rel="stylesheet" href="~/css/registrar.css" />
+
+<div class="container registrar-container pb-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <h1 class="registrar-title">Crea tu cuenta</h1>
+            @if (TempData["RegistrarSuccess"] != null)
+            {
+                <div class="success-banner" role="alert">
+                    <span class="check">✓</span>
+                    <span class="text">¡Cuenta creada correctamente!</span>
+                    <span class="check">✓</span>
+                </div>
+            }
+            <div class="registrar-card">
+                @if (TempData["RegistrarError"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">@TempData["RegistrarError"]</div>
+                }
+                <form method="post" asp-controller="Registrar" asp-action="Registrar" novalidate>
+                    @Html.AntiForgeryToken()
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Nombre" class="form-label">Nombre(s) <span class="required-asterisk">*</span></label>
+                            <input asp-for="Nombre" class="form-control" placeholder="Juan" />
+                            <span asp-validation-for="Nombre" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Apellidos" class="form-label">Apellidos <span class="required-asterisk">*</span></label>
+                            <input asp-for="Apellidos" class="form-control" placeholder="Pérez García" />
+                            <span asp-validation-for="Apellidos" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="CorreoElectronico" class="form-label">Correo electrónico <span class="required-asterisk">*</span></label>
+                            <input asp-for="CorreoElectronico" type="email" class="form-control" placeholder="juan.perez@ejemplo.com" />
+                            <span asp-validation-for="CorreoElectronico" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label">Contraseña <span class="required-asterisk">*</span></label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label">Confirmar contraseña <span class="required-asterisk">*</span></label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="••••••••" />
+                            <div id="password-match-hint" class="form-text" style="display:none;"></div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label asp-for="NombreUsuario" class="form-label">Nombre de usuario <span class="required-asterisk">*</span></label>
+                            <input asp-for="NombreUsuario" class="form-control" placeholder="juanperez" />
+                            <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="FechaNacimiento" class="form-label">Fecha de nacimiento <span class="required-asterisk">*</span></label>
+                            <input asp-for="FechaNacimiento" type="date" class="form-control" value="2005-01-01" />
+                            <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="UserTypeId" class="form-label">Tipo de usuario <span class="required-asterisk">*</span></label>
+                            <select asp-for="UserTypeId" class="form-select">
+                                <option value="">Selecciona un tipo</option>
+                                @foreach (var t in userTypes)
+                                {
+                                    <option value="@t.user_type_id">@Titlecase(t.name)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="UserTypeId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label asp-for="CountryId" class="form-label">País de residencia <span class="required-asterisk">*</span></label>
+                            <select asp-for="CountryId" id="CountryId" class="form-select">
+                                <option value="">Selecciona un país</option>
+                                @foreach (var c in countries)
+                                {
+                                    <option value="@c.country_id">@c.name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CountryId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Telefono" class="form-label">Número de teléfono <span class="required-asterisk">*</span></label>
+                            <input asp-for="Telefono" class="form-control" placeholder="+52 81 1234 5678" />
+                            <span asp-validation-for="Telefono" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="CityId" class="form-label">Ciudad <span class="required-asterisk">*</span></label>
+                            <select asp-for="CityId" id="CityId" class="form-select" disabled
+                                    data-cities-url="@Url.Action("GetCities", "Registrar")"
+                                    data-placeholder-initial="Selecciona primero un país"
+                                    data-placeholder-select="Selecciona una ciudad"
+                                    data-placeholder-loading="Cargando ciudades..."
+                                    data-placeholder-error="Error cargando ciudades">
+                                <option value="">Selecciona primero un país</option>
+                            </select>
+                            <span asp-validation-for="CityId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="OccupationId" class="form-label">Ocupación <span class="required-asterisk">*</span></label>
+                            <select asp-for="OccupationId" class="form-select">
+                                <option value="">Selecciona una ocupación</option>
+                                @foreach (var o in occupations)
+                                {
+                                    <option value="@o.occupation_id">@Titlecase(o.name)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="OccupationId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label class="form-label">
+                                Intereses <span class="text-muted small">(selecciona todos los que apliquen)</span>
+                            </label>
+                            <div class="intereses-group">
+                                @foreach (var i in interests)
+                                {
+                                    var inputId = $"interes-{i.interest_id}";
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="InterestIds" value="@i.interest_id" id="@inputId" />
+                                        <label class="form-check-label" for="@inputId">@i.name</label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <label asp-for="ComoTeEnteraste" class="form-label">¿Cómo te enteraste de AWAQ? <span class="required-asterisk">*</span></label>
+                            <select asp-for="ComoTeEnteraste" class="form-select">
+                                <option value="Redes sociales" selected>Redes sociales</option>
+                                <option value="Amigo o familiar">Amigo o familiar</option>
+                                <option value="Escuela">Escuela</option>
+                                <option value="Evento">Evento</option>
+                                <option value="Internet">Internet</option>
+                            </select>
+                            <span asp-validation-for="ComoTeEnteraste" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-check mt-4">
+                        <input asp-for="AceptaTerminos" class="form-check-input" />
+                        <label asp-for="AceptaTerminos" class="form-check-label">
+                            Acepto los <a href="#">términos y condiciones de privacidad</a> <span class="required-asterisk">*</span>
+                        </label>
+                        <div>
+                            <span asp-validation-for="AceptaTerminos" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-crear-cuenta w-100 mt-4">Crear cuenta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/Registrar/registrar.js" asp-append-version="true"></script>
+

@@ -18,7 +18,18 @@ builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 
 builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
 {
+    client.BaseAddress = new Uri("https://10.22.154.70:5050/");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+});
+
+builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosService>(client =>
+{
     client.BaseAddress = new Uri("http://127.0.0.1:5050/");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
 });
 
 builder.Services.AddSession(options =>

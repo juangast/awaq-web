@@ -68,6 +68,13 @@ public class PostulantController : Controller
         return View(model);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> GetCiudades(int countryId)
+    {
+        var ciudades = await _postulantService.GetCitiesByCountry(countryId);
+        return Json(ciudades);
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

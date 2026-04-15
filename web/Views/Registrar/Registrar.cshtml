@@ -17,9 +17,7 @@
             @if (TempData["RegistrarSuccess"] != null)
             {
                 <div class="success-banner" role="alert">
-                    <span class="check">✓</span>
                     <span class="text">¡Cuenta creada correctamente!</span>
-                    <span class="check">✓</span>
                 </div>
             }
             <div class="registrar-card">
@@ -73,7 +71,7 @@
                         </div>
                         <div class="col-md-6">
                             <label asp-for="FechaNacimiento" class="form-label">Fecha de nacimiento <span class="required-asterisk">*</span></label>
-                            <input asp-for="FechaNacimiento" type="date" class="form-control" value="2005-01-01" />
+                            <input asp-for="FechaNacimiento" type="date" class="form-control" />
                             <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
                         </div>
                     </div>
@@ -182,8 +180,22 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-crear-cuenta w-100 mt-4">Crear cuenta</button>
+                    <button type="button" class="btn btn-crear-cuenta w-100 mt-4" id="btn-abrir-confirmacion">Crear cuenta</button>
                 </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmacionModal" tabindex="-1" aria-labelledby="confirmacionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content confirmacion-modal-content">
+            <div class="modal-body confirmacion-modal-body text-center px-4 py-4">
+                <p class="confirmacion-texto mb-4">¿Listo para crear tu cuenta? Asegúrate de que tus datos sean correctos antes de continuar.</p>
+                <div class="d-flex gap-3 justify-content-center">
+                    <button type="button" class="btn btn-confirmacion-cancelar" data-bs-dismiss="modal">Revisar</button>
+                    <button type="button" class="btn btn-confirmacion-aceptar" id="btn-confirmar-registro">Confirmar</button>
+                </div>
             </div>
         </div>
     </div>

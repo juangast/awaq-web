@@ -40,6 +40,17 @@ builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosServi
     client.BaseAddress = new Uri("http://127.0.0.1:5050/");
 });
 
+builder.Services.AddHttpClient<ILoginServices, LoginServices>(client =>
+{
+    client.BaseAddress = new Uri("https://127.0.0.1:5000/");
+})
+.ConfigurePrimaryHttpMessageHandler(() =>
+    new HttpClientHandler
+    {
+        ServerCertificateCustomValidationCallback =
+            HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+    });
+
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);

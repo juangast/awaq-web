@@ -35,6 +35,11 @@ builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
     client.BaseAddress = new Uri("http://127.0.0.1:5050/");
 });
 
+builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosService>(client =>
+{
+    client.BaseAddress = new Uri("http://127.0.0.1:5050/");
+});
+
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);

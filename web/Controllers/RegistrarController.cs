@@ -1,6 +1,4 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using web.Models;
 using web.Services;
 
@@ -8,8 +6,6 @@ namespace web.Controllers;
 
 public class RegistrarController : Controller
 {
-    private static readonly TextInfo SpanishTextInfo = CultureInfo.GetCultureInfo("es-MX").TextInfo;
-
     private readonly IRegistrarUsuariosService _registrarUsuariosService;
 
     public RegistrarController(IRegistrarUsuariosService registrarUsuariosService)
@@ -19,32 +15,31 @@ public class RegistrarController : Controller
 
     public async Task<IActionResult> Registrar()
     {
-        var vm = new RegistrarViewModel { Form = new UsuarioRegistro() };
-        await PopulateLookups(vm);
-        return View(vm);
+        await LoadLookups();
+        return View(new UsuarioRegistro());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Registrar(RegistrarViewModel vm)
+    public async Task<IActionResult> Registrar(UsuarioRegistro model)
     {
         if (!ModelState.IsValid)
         {
-            await PopulateLookups(vm);
-            return View(vm);
+            await LoadLookups();
+            return View(model);
         }
 
         try
         {
-            var newId = await _registrarUsuariosService.RegisterPostulant(vm.Form);
+            var newId = await _registrarUsuariosService.RegisterPostulant(model);
             TempData["RegistrarSuccess"] = $"Cuenta creada exitosamente (ID {newId}).";
             return RedirectToAction(nameof(Registrar));
         }
         catch (Exception ex)
         {
             TempData["RegistrarError"] = ex.Message;
-            await PopulateLookups(vm);
-            return View(vm);
+            await LoadLookups();
+            return View(model);
         }
     }
 
@@ -55,7 +50,7 @@ public class RegistrarController : Controller
         return Json(cities);
     }
 
-    private async Task PopulateLookups(RegistrarViewModel vm)
+    private async Task LoadLookups()
     {
         var paisesTask = _registrarUsuariosService.GetPaises();
         var tiposUsuarioTask = _registrarUsuariosService.GetTiposUsuario();
@@ -64,23 +59,9 @@ public class RegistrarController : Controller
 
         await Task.WhenAll(paisesTask, tiposUsuarioTask, ocupacionesTask, interesesTask);
 
-        vm.Countries = paisesTask.Result
-            .Select(c => new SelectListItem(c.name ?? "", c.country_id.ToString()))
-            .ToList();
-
-        vm.UserTypes = tiposUsuarioTask.Result
-            .Select(t => new SelectListItem(Titlecase(t.name), t.user_type_id.ToString()))
-            .ToList();
-
-        vm.Occupations = ocupacionesTask.Result
-            .Select(o => new SelectListItem(Titlecase(o.name), o.occupation_id.ToString()))
-            .ToList();
-
-        vm.Interests = interesesTask.Result
-            .Select(i => new InterestOption(i.interest_id, i.name ?? ""))
-            .ToList();
+        ViewBag.Countries = paisesTask.Result;
+        ViewBag.UserTypes = tiposUsuarioTask.Result;
+        ViewBag.Occupations = ocupacionesTask.Result;
+        ViewBag.Interests = interesesTask.Result;
     }
-
-    private static string Titlecase(string? value) =>
-        string.IsNullOrEmpty(value) ? "" : SpanishTextInfo.ToTitleCase(value);
 }

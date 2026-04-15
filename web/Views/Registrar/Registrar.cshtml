@@ -175,7 +175,7 @@
                     <div class="form-check mt-4">
                         <input asp-for="AceptaTerminos" class="form-check-input" />
                         <label asp-for="AceptaTerminos" class="form-check-label">
-                            Acepto los <a href="#">términos y condiciones de privacidad</a> <span class="required-asterisk">*</span>
+                            Acepto los <a href="#" data-bs-toggle="modal" data-bs-target="#terminosModal">términos y condiciones de privacidad</a> <span class="required-asterisk">*</span>
                         </label>
                         <div>
                             <span asp-validation-for="AceptaTerminos" class="text-danger small"></span>
@@ -184,6 +184,44 @@
 
                     <button type="submit" class="btn btn-crear-cuenta w-100 mt-4">Crear cuenta</button>
                 </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="terminosModal" tabindex="-1" aria-labelledby="terminosModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0 justify-content-center">
+                <h3 class="modal-title w-100 text-center fw-bold" id="terminosModalLabel">Términos y Condiciones</h3>
+            </div>
+            <div class="modal-body">
+                <p><strong>1. Aceptación</strong><br />
+                Al registrarte en la plataforma AWAQ aceptas estos términos en su totalidad. Si no estás de acuerdo, no utilices el servicio.</p>
+
+                <p><strong>2. Uso de la plataforma</strong><br />
+                AWAQ es una plataforma de gamificación orientada a la conservación del medio ambiente y la educación ambiental. Queda prohibido el uso de la plataforma para fines ilícitos, ofensivos o que perjudiquen a otros usuarios o al sistema.</p>
+
+                <p><strong>3. Cuenta de usuario</strong><br />
+                Eres responsable de mantener la confidencialidad de tu contraseña y de toda actividad realizada desde tu cuenta. Notifica de inmediato cualquier acceso no autorizado.</p>
+
+                <p><strong>4. Datos personales</strong><br />
+                Los datos que proporciones al registrarte (nombre, correo, otros) serán utilizados únicamente para el funcionamiento de la plataforma. No serán compartidos ni vendidos a terceros.</p>
+
+                <p><strong>5. Contenido del videojuego</strong><br />
+                El contenido del videojuego integrado en AWAQ es de carácter educativo y ambiental. Está prohibido explotar vulnerabilidades del juego, usar bots o cualquier método que altere el funcionamiento normal.</p>
+
+                <p><strong>6. Propiedad Intelectual</strong><br />
+                Todo el contenido de AWAQ, incluyendo el videojuego, imágenes, textos y diseño, es propiedad del equipo desarrollador. No está permitida su reproducción sin autorización.</p>
+
+                <p><strong>7. Modificaciones</strong><br />
+                AWAQ se reserva el derecho de modificar estos términos en cualquier momento, notificando a los usuarios registrados por correo electrónico.</p>
+
+                <p class="mb-0"><strong>8. Contacto</strong><br />
+                Para cualquier duda relacionada con estos términos puedes contactarnos a través de la plataforma.</p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center">
+                <button type="button" class="btn btn-salir-terminos" data-bs-dismiss="modal">Salir</button>
             </div>
         </div>
     </div>

@@ -29,7 +29,7 @@ public class UsuarioRegistro
     [Required(ErrorMessage = "La fecha de nacimiento es requerida")]
     [DataType(DataType.Date)]
     [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
-    public DateTime FechaNacimiento { get; set; }
+    public DateTime? FechaNacimiento { get; set; }
 
     [Required(ErrorMessage = "Selecciona un tipo de usuario")]
     public int UserTypeId { get; set; }

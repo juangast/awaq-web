@@ -2,6 +2,11 @@
 @{
     ViewData["Title"] = "Registrar";
     var countries = ViewBag.Countries as List<web.Models.PaisResponseViewModel> ?? new List<web.Models.PaisResponseViewModel>();
+    var userTypes = ViewBag.UserTypes as List<web.Models.TipoUsuarioResponseViewModel> ?? new List<web.Models.TipoUsuarioResponseViewModel>();
+    var occupations = ViewBag.Occupations as List<web.Models.OcupacionResponseViewModel> ?? new List<web.Models.OcupacionResponseViewModel>();
+    var interests = ViewBag.Interests as List<web.Models.InteresResponseViewModel> ?? new List<web.Models.InteresResponseViewModel>();
+    var textInfo = System.Globalization.CultureInfo.GetCultureInfo("es-MX").TextInfo;
+    string Titlecase(string? s) => string.IsNullOrEmpty(s) ? "" : textInfo.ToTitleCase(s);
 }
 <link rel="stylesheet" href="~/css/registrar.css" />
 
@@ -63,14 +68,15 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="TipoUsuario" class="form-label">Tipo de usuario</label>
-                            <select asp-for="TipoUsuario" class="form-select">
-                                <option value="Voluntario" selected>Voluntario</option>
-                                <option value="Investigador">Investigador</option>
-                                <option value="Estudiante">Estudiante</option>
-                                <option value="Colaborador">Colaborador</option>
+                            <label asp-for="UserTypeId" class="form-label">Tipo de usuario</label>
+                            <select asp-for="UserTypeId" class="form-select">
+                                <option value="">Selecciona un tipo</option>
+                                @foreach (var t in userTypes)
+                                {
+                                    <option value="@t.user_type_id">@Titlecase(t.name)</option>
+                                }
                             </select>
-                            <span asp-validation-for="TipoUsuario" class="text-danger small"></span>
+                            <span asp-validation-for="UserTypeId" class="text-danger small"></span>
                         </div>
                     </div>
 
@@ -95,32 +101,30 @@
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="Ciudad" class="form-label">Ciudad</label>
-                            <select asp-for="Ciudad" class="form-select">
-                                <option value="Ciudad de México" selected>Ciudad de México</option>
-                                <option value="Monterrey">Monterrey</option>
-                                <option value="Guadalajara">Guadalajara</option>
-                                <option value="Bogotá">Bogotá</option>
-                                <option value="Buenos Aires">Buenos Aires</option>
-                                <option value="Santiago">Santiago</option>
-                                <option value="Lima">Lima</option>
-                                <option value="Madrid">Madrid</option>
+                            <label asp-for="CityId" class="form-label">Ciudad</label>
+                            <select asp-for="CityId" id="CityId" class="form-select" disabled
+                                    data-cities-url="@Url.Action("GetCities", "Registrar")"
+                                    data-placeholder-initial="Selecciona primero un país"
+                                    data-placeholder-select="Selecciona una ciudad"
+                                    data-placeholder-loading="Cargando ciudades..."
+                                    data-placeholder-error="Error cargando ciudades">
+                                <option value="">Selecciona primero un país</option>
                             </select>
-                            <span asp-validation-for="Ciudad" class="text-danger small"></span>
+                            <span asp-validation-for="CityId" class="text-danger small"></span>
                         </div>
                     </div>
 
                     <div class="row g-3 mt-1">
                         <div class="col-12">
-                            <label asp-for="Ocupacion" class="form-label">Ocupación</label>
-                            <select asp-for="Ocupacion" class="form-select">
-                                <option value="Estudiante" selected>Estudiante</option>
-                                <option value="Profesionista">Profesionista</option>
-                                <option value="Investigador">Investigador</option>
-                                <option value="Docente">Docente</option>
-                                <option value="Otro">Otro</option>
+                            <label asp-for="OccupationId" class="form-label">Ocupación</label>
+                            <select asp-for="OccupationId" class="form-select">
+                                <option value="">Selecciona una ocupación</option>
+                                @foreach (var o in occupations)
+                                {
+                                    <option value="@o.occupation_id">@Titlecase(o.name)</option>
+                                }
                             </select>
-                            <span asp-validation-for="Ocupacion" class="text-danger small"></span>
+                            <span asp-validation-for="OccupationId" class="text-danger small"></span>
                         </div>
                     </div>
 
@@ -130,22 +134,14 @@
                                 Intereses <span class="text-muted small">(selecciona todos los que apliquen)</span>
                             </label>
                             <div class="intereses-group">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Medio ambiente" id="interes-medio-ambiente" />
-                                    <label class="form-check-label" for="interes-medio-ambiente">Medio ambiente</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Animales" id="interes-animales" />
-                                    <label class="form-check-label" for="interes-animales">Animales</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Tecnología" id="interes-tecnologia" />
-                                    <label class="form-check-label" for="interes-tecnologia">Tecnología</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="Intereses" value="Educación" id="interes-educacion" />
-                                    <label class="form-check-label" for="interes-educacion">Educación</label>
-                                </div>
+                                @foreach (var i in interests)
+                                {
+                                    var inputId = $"interes-{i.interest_id}";
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="InterestIds" value="@i.interest_id" id="@inputId" />
+                                        <label class="form-check-label" for="@inputId">@i.name</label>
+                                    </div>
+                                }
                             </div>
                         </div>
                     </div>
@@ -180,3 +176,6 @@
         </div>
     </div>
 </div>
+
+<script src="~/js/Registrar/registrar.js" asp-append-version="true"></script>
+

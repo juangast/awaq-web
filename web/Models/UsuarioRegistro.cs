@@ -31,7 +31,7 @@ public class UsuarioRegistro
     public DateTime FechaNacimiento { get; set; }
 
     [Required(ErrorMessage = "Selecciona un tipo de usuario")]
-    public string TipoUsuario { get; set; }
+    public int UserTypeId { get; set; }
 
     [Required(ErrorMessage = "Selecciona un país")]
     public int CountryId { get; set; }
@@ -43,9 +43,9 @@ public class UsuarioRegistro
     public string Telefono { get; set; }
 
     [Required(ErrorMessage = "Selecciona una ocupación")]
-    public string Ocupacion { get; set; }
+    public int OccupationId { get; set; }
 
-    public List<string> Intereses { get; set; } = new();
+    public List<int> InterestIds { get; set; } = new();
 
     [Required(ErrorMessage = "Selecciona una opción")]
     public string ComoTeEnteraste { get; set; }

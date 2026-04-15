@@ -42,7 +42,7 @@ public class PostulantService : IPostulantService
             city_id = model.CityId 
         };
 
-        var response = await _httpClient.PutAsJsonAsync($"postulante/{postulantId}", payload);
+        var response = await _httpClient.PostAsJsonAsync($"postulante/{postulantId}", payload);
         
         return response.IsSuccessStatusCode;
     }

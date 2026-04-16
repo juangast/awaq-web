@@ -2,7 +2,7 @@ using System.Text.Json;
 using web.Models;
 
 namespace web.Services;
-
+ 
 public class RegistrarUsuariosService : IRegistrarUsuariosService
 {
     private readonly HttpClient _httpClient;
@@ -94,9 +94,9 @@ public class RegistrarUsuariosService : IRegistrarUsuariosService
             password = model.Password,
             phone_number = model.Telefono,
             birth_date = model.FechaNacimiento!.Value.ToString("yyyy-MM-dd"),
-            city_id = model.CityId,
-            user_type_id = model.UserTypeId,
-            occupation_id = model.OccupationId,
+            city_id = model.CityId!.Value,
+            user_type_id = model.UserTypeId!.Value,
+            occupation_id = model.OccupationId!.Value,
             awaq_interest_reason = model.ComoTeEnteraste,
             interest_ids = model.InterestIds
         };

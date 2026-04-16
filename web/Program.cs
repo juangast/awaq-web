@@ -37,7 +37,10 @@ builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
 
 builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosService>(client =>
 {
-    client.BaseAddress = new Uri("http://127.0.0.1:5050/");
+    client.BaseAddress = new Uri("https://127.0.0.1:5050/");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
 });
 
 builder.Services.AddSession(options =>

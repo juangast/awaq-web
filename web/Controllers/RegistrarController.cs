@@ -65,3 +65,4 @@ public class RegistrarController : Controller
         ViewBag.Interests = interesesTask.Result;
     }
 }
+ 

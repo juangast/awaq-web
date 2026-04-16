@@ -29,7 +29,7 @@ public class LoginController : Controller
 
             if (idUsuario == -1)
             {
-                ViewData["MensajeError"] = "Usuario o contraseña incorrecta";
+                ViewData["MensajeError"] = "Usuario o contraseña incorrectos";
             }
             else
             {

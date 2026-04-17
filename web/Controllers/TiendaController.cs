@@ -46,7 +46,7 @@ public class TiendaController : Controller
             TempData["ToastKind"] = "error";
             TempData["ToastMessage"] = ex.Message;
         }
-        return RedirectToAction(nameof(Tienda));
+        return RedirectToAction("Tienda");
     }
 
     [HttpPost]
@@ -63,7 +63,7 @@ public class TiendaController : Controller
             TempData["ToastKind"] = "error";
             TempData["ToastMessage"] = ex.Message;
         }
-        return RedirectToAction(nameof(Tienda));
+        return RedirectToAction("Tienda");
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

@@ -14,58 +14,56 @@ public class TiendaController : Controller
         _tiendaService = tiendaService;
     }
 
-    public IActionResult Tienda()
-    {
-        return View();
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> GetSkins()
+    public async Task<IActionResult> Tienda()
     {
         var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
+
         var skins = await _tiendaService.GetSkinsByPostulant(postulantId);
-        return Json(skins);
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> GetCoins()
-    {
-        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
         var coins = await _tiendaService.GetCoinsByPostulant(postulantId);
-        return Json(coins);
-    }
 
-    public class BuySkinRequest
-    {
-        public int skin_id { get; set; }
+        var model = new TiendaViewModel
+        {
+            Coins = coins.coins,
+            Skins = skins.Select(s => SkinCardViewModel.FromSkin(s, coins.coins)).ToList(),
+            ToastKind = TempData["ToastKind"] as string,
+            ToastMessage = TempData["ToastMessage"] as string
+        };
+
+        return View(model);
     }
 
     [HttpPost]
-    public async Task<IActionResult> BuySkin([FromBody] BuySkinRequest req)
+    public async Task<IActionResult> BuySkin(int skinId)
     {
         var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
         try
         {
-            var coins = await _tiendaService.BuySkin(postulantId, req.skin_id);
-            return Json(coins);
+            await _tiendaService.BuySkin(postulantId, skinId);
+            TempData["ToastKind"] = "purchase";
         }
         catch (Exception ex)
         {
-            return BadRequest(new { error = ex.Message });
+            TempData["ToastKind"] = "error";
+            TempData["ToastMessage"] = ex.Message;
         }
-    }
-
-    public class EquipSkinRequest
-    {
-        public int skin_id { get; set; }
+        return RedirectToAction(nameof(Tienda));
     }
 
     [HttpPost]
-    public async Task<IActionResult> EquipSkin([FromBody] EquipSkinRequest req)
+    public async Task<IActionResult> EquipSkin(int skinId)
     {
         var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
-        var selectedSkinId = await _tiendaService.EquipSkin(postulantId, req.skin_id);
-        return Json(new { selected_skin_id = selectedSkinId });
+        try
+        {
+            await _tiendaService.EquipSkin(postulantId, skinId);
+            TempData["ToastKind"] = "equip";
+        }
+        catch (Exception ex)
+        {
+            TempData["ToastKind"] = "error";
+            TempData["ToastMessage"] = ex.Message;
+        }
+        return RedirectToAction(nameof(Tienda));
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

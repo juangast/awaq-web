@@ -3,21 +3,7 @@ using web.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews(options =>
-{
-    var p = options.ModelBindingMessageProvider;
-    p.SetValueIsInvalidAccessor(value => $"El valor '{value}' no es válido.");
-    p.SetAttemptedValueIsInvalidAccessor((value, field) => $"El valor '{value}' no es válido para {field}.");
-    p.SetMissingBindRequiredValueAccessor(field => $"El campo {field} es requerido.");
-    p.SetMissingKeyOrValueAccessor(() => "Se requiere un valor.");
-    p.SetMissingRequestBodyRequiredValueAccessor(() => "Se requiere un cuerpo en la petición.");
-    p.SetUnknownValueIsInvalidAccessor(field => $"El valor proporcionado para {field} no es válido.");
-    p.SetValueMustBeANumberAccessor(field => $"El campo {field} debe ser un número.");
-    p.SetValueMustNotBeNullAccessor(value => $"El valor '{value}' no es válido.");
-    p.SetNonPropertyAttemptedValueIsInvalidAccessor(value => $"El valor '{value}' no es válido.");
-    p.SetNonPropertyUnknownValueIsInvalidAccessor(() => "El valor proporcionado no es válido.");
-    p.SetNonPropertyValueMustBeANumberAccessor(() => "El valor debe ser un número.");
-});
+builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IUserProgressService, HttpUserProgressService>();
 builder.Services.AddHttpClient<IUserProgressService, HttpUserProgressService>();
 
@@ -32,12 +18,18 @@ builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 
 builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
 {
-    client.BaseAddress = new Uri("http://127.0.0.1:5050/");
+    client.BaseAddress = new Uri("https://10.23.72.162:5050");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
 });
 
 builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosService>(client =>
 {
-    client.BaseAddress = new Uri("http://127.0.0.1:5050/");
+    client.BaseAddress = new Uri("https://10.22.165.121:5050");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
 });
 
 builder.Services.AddHttpClient<ILoginServices, LoginServices>(client =>

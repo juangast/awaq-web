@@ -4,7 +4,7 @@
 }
 
 .registrar-title {
-    color: #2D562A;
+    color: var(--secondary-impact-color);
     font-weight: 800;
     font-size: 2rem;
     text-align: center;
@@ -34,8 +34,8 @@
 
 .registrar-card .form-control:focus,
 .registrar-card .form-select:focus {
-    border-color: #2f7a3a;
-    box-shadow: 0 0 0 0.15rem rgba(47, 122, 58, 0.15);
+    border-color: var(--primary-impact-color);
+    box-shadow: 0 0 0 0.15rem rgba(46, 125, 50, 0.15);
 }
 
 .intereses-group {
@@ -45,12 +45,12 @@
 }
 
 .intereses-group .form-check-input:checked {
-    background-color: #2f7a3a;
-    border-color: #2f7a3a;
+    background-color: var(--primary-impact-color);
+    border-color: var(--primary-impact-color);
 }
 
 .btn-crear-cuenta {
-    background: #2f7a3a;
+    background: var(--primary-impact-color);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -60,7 +60,7 @@
 }
 
 .btn-crear-cuenta:hover {
-    background: #256030;
+    background: var(--secondary-impact-color);
     color: #fff;
 }
 
@@ -86,6 +86,57 @@
 .required-asterisk {
     color: #d9534f;
     margin-left: 2px;
+}
+
+.confirmacion-modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.confirmacion-texto {
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0 0 1.25rem;
+}
+
+.btn-confirmacion-cancelar {
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    background: transparent;
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+.btn-confirmacion-cancelar:hover {
+    background: #e2e2e2;
+    color: #333;
+    border-color: #aaa;
+}
+
+.btn-confirmacion-aceptar {
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    background: var(--primary-impact-color);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-confirmacion-aceptar:hover {
+    background: var(--secondary-impact-color);
+    color: #fff;
+}
+
+.form-check-label a {
+    color: var(--primary-impact-color);
+    text-decoration: underline;
+}
+
+.form-check-label a:hover {
+    color: var(--secondary-impact-color);
 }
 
 .btn-salir-terminos {

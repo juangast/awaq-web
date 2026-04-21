@@ -1,4 +1,25 @@
 (function () {
+    const btnAbrir = document.getElementById('btn-abrir-confirmacion');
+    const btnConfirmar = document.getElementById('btn-confirmar-registro');
+    const form = btnAbrir?.closest('form');
+
+    if (btnAbrir && btnConfirmar && form) {
+        btnAbrir.addEventListener('click', () => {
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const modal = new bootstrap.Modal(document.getElementById('confirmacionModal'));
+            modal.show();
+        });
+
+        btnConfirmar.addEventListener('click', () => {
+            form.submit();
+        });
+    }
+})();
+
+(function () {
     const pwd = document.getElementById('Password');
     const confirmPwd = document.getElementById('ConfirmPassword');
     const matchHint = document.getElementById('password-match-hint');

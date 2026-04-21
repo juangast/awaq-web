@@ -2,7 +2,7 @@ using System.Text.Json;
 using web.Models;
 
 namespace web.Services;
-
+ 
 public class RegistrarUsuariosService : IRegistrarUsuariosService
 {
     private readonly HttpClient _httpClient;
@@ -63,6 +63,26 @@ public class RegistrarUsuariosService : IRegistrarUsuariosService
         return intereses ?? new List<InteresResponseViewModel>();
     }
 
+    private static string TraducirError(string raw, int statusCode)
+    {
+        var lower = raw.ToLowerInvariant();
+
+        if (lower.Contains("duplicate entry"))
+        {
+            if (lower.Contains("username")) return "El nombre de usuario ya está en uso, elige otro.";
+            if (lower.Contains("email"))    return "El correo electrónico ya está registrado.";
+            return "Ya existe un registro con esos datos.";
+        }
+
+        if (lower.Contains("cannot be null") || lower.Contains("doesn't have a default"))
+            return "Faltan datos obligatorios. Revisa el formulario.";
+
+        if (!string.IsNullOrEmpty(raw) && !raw.All(c => char.IsDigit(c) || c == ' ' || c == '(' || c == ')' || c == ':'))
+            return raw;
+
+        return $"Error al registrar la cuenta (código {statusCode}). Intenta de nuevo.";
+    }
+
     public async Task<int> RegisterPostulant(UsuarioRegistro model)
     {
         var payload = new
@@ -73,10 +93,10 @@ public class RegistrarUsuariosService : IRegistrarUsuariosService
             email = model.CorreoElectronico,
             password = model.Password,
             phone_number = model.Telefono,
-            birth_date = model.FechaNacimiento.ToString("yyyy-MM-dd"),
-            city_id = model.CityId,
-            user_type_id = model.UserTypeId,
-            occupation_id = model.OccupationId,
+            birth_date = model.FechaNacimiento!.Value.ToString("yyyy-MM-dd"),
+            city_id = model.CityId!.Value,
+            user_type_id = model.UserTypeId!.Value,
+            occupation_id = model.OccupationId!.Value,
             awaq_interest_reason = model.ComoTeEnteraste,
             interest_ids = model.InterestIds
         };
@@ -87,10 +107,10 @@ public class RegistrarUsuariosService : IRegistrarUsuariosService
 
         if (!response.IsSuccessStatusCode)
         {
-            var message = doc.RootElement.TryGetProperty("error", out var err)
-                ? err.GetString()
-                : $"Error registrando postulante ({(int)response.StatusCode})";
-            throw new Exception(message);
+            var raw = doc.RootElement.TryGetProperty("error", out var err)
+                ? err.GetString() ?? ""
+                : "";
+            throw new Exception(TraducirError(raw, (int)response.StatusCode));
         }
 
         return doc.RootElement.GetProperty("postulant_id").GetInt32();

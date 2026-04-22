@@ -95,6 +95,11 @@
     font-weight: bold;
 }
 
+.tienda-item form {
+    margin-top: auto;
+    width: 100%;
+}
+
 .tienda-item-btn {
     background-color: #2ECC40;
     color: #fff;
@@ -105,6 +110,8 @@
     font-weight: 600;
     cursor: pointer;
     margin-top: auto;
+    width: 100%;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -177,4 +184,70 @@
 .tienda-toast .fa-circle-xmark {
     color: #E74C3C;
     font-size: 2.5rem;
+}
+
+.tienda-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1060;
+}
+
+.tienda-confirm-overlay.show {
+    display: flex;
+}
+
+.tienda-confirm {
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 1rem;
+    padding: 1.75rem 2.5rem;
+    min-width: 320px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.tienda-confirm-message {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #000;
+    margin: 0 0 1.25rem;
+}
+
+.tienda-confirm-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.tienda-confirm-btn {
+    border: 2px solid #333;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 90px;
+}
+
+.tienda-confirm-yes {
+    background-color: #2ECC40;
+    color: #fff;
+}
+
+.tienda-confirm-yes:hover {
+    background-color: #28b138;
+}
+
+.tienda-confirm-no {
+    background-color: #E74C3C;
+    color: #fff;
+}
+
+.tienda-confirm-no:hover {
+    background-color: #c0392b;
 }

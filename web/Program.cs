@@ -10,7 +10,7 @@ builder.Services.AddHttpClient<IUserProgressService, HttpUserProgressService>();
 
 builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 {
-    client.BaseAddress = new Uri("https://10.22.165.215:2367/");
+    client.BaseAddress = new Uri("https://127.0.0.1:2367/");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator

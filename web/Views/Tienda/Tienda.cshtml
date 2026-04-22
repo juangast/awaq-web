@@ -1,3 +1,4 @@
+@model web.Models.TiendaViewModel
 @{
     ViewData["Title"] = "Tienda";
 }
@@ -10,25 +11,73 @@
     <div class="card tienda-card">
         <div class="card-body">
             <span class="coin-icon">S</span>
-            <h5 class="card-text"><span id="coins-amount">0</span> monedas</h5>
+            <h5 class="card-text"><span id="coins-amount">@Model.Coins</span> monedas</h5>
         </div>
     </div>
 
-    <div class="tienda-grid" id="tienda-grid">
+    <div class="tienda-grid">
+        @foreach (var skin in Model.Skins)
+        {
+            <div class="tienda-item" data-skin-id="@skin.SkinId">
+                <div class="tienda-item-img">
+                    <img src="~/img/tienda/@skin.ImageUrl" alt="@skin.Name" />
+                </div>
+                <h3 class="tienda-item-name">@skin.Name</h3>
+                <div class="tienda-item-price">
+                    <span class="coin-icon">S</span>
+                    <span>@skin.Price</span>
+                </div>
+
+                @if (skin.Action == "buy")
+                {
+                    <form asp-action="BuySkin" method="post" data-confirm="buy" data-skin-name="@skin.Name">
+                        <input type="hidden" name="skinId" value="@skin.SkinId" />
+                        <button type="submit" class="tienda-item-btn @skin.ButtonCssClass">@skin.ButtonLabel</button>
+                    </form>
+                }
+                else if (skin.Action == "equip")
+                {
+                    <form asp-action="EquipSkin" method="post" data-confirm="equip" data-skin-name="@skin.Name">
+                        <input type="hidden" name="skinId" value="@skin.SkinId" />
+                        <button type="submit" class="tienda-item-btn @skin.ButtonCssClass">@skin.ButtonLabel</button>
+                    </form>
+                }
+                else
+                {
+                    <button type="button" class="tienda-item-btn @skin.ButtonCssClass" disabled>
+                        @if (skin.ShowLockIcon)
+                        {
+                            <span class="lock-icon">🔒</span>
+                        }
+                        @skin.ButtonLabel
+                    </button>
+                }
+            </div>
+        }
     </div>
 
-    <div id="tienda-toast" class="tienda-toast">
+    <div id="tienda-toast" class="tienda-toast @(Model.ToastKind == "purchase" ? "show" : "")">
         <span>Se ha realizado tu compra</span>
         <i class="fa-solid fa-circle-check"></i>
     </div>
 
-    <div id="tienda-equip-toast" class="tienda-toast">
+    <div id="tienda-equip-toast" class="tienda-toast @(Model.ToastKind == "equip" ? "show" : "")">
         <span>La skin fue equipada</span>
     </div>
 
-    <div id="tienda-error-toast" class="tienda-toast">
-        <span id="tienda-error-msg">Error</span>
+    <div id="tienda-error-toast" class="tienda-toast @(Model.ToastKind == "error" ? "show" : "")">
+        <span id="tienda-error-msg">@(Model.ToastMessage ?? "Error")</span>
         <i class="fa-solid fa-circle-xmark"></i>
+    </div>
+
+    <div id="tienda-confirm-overlay" class="tienda-confirm-overlay">
+        <div class="tienda-confirm">
+            <p id="tienda-confirm-message" class="tienda-confirm-message"></p>
+            <div class="tienda-confirm-actions">
+                <button type="button" id="tienda-confirm-no" class="tienda-confirm-btn tienda-confirm-no">No</button>
+                <button type="button" id="tienda-confirm-yes" class="tienda-confirm-btn tienda-confirm-yes">Sí</button>
+            </div>
+        </div>
     </div>
 
 </div>

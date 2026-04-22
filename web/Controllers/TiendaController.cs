@@ -16,7 +16,7 @@ public class TiendaController : Controller
 
     public async Task<IActionResult> Tienda()
     {
-        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
+        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 3;
 
         var skins = await _tiendaService.GetSkinsByPostulant(postulantId);
         var coins = await _tiendaService.GetCoinsByPostulant(postulantId);
@@ -35,7 +35,7 @@ public class TiendaController : Controller
     [HttpPost]
     public async Task<IActionResult> BuySkin(int skinId)
     {
-        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
+        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 3;
         try
         {
             await _tiendaService.BuySkin(postulantId, skinId);
@@ -52,7 +52,7 @@ public class TiendaController : Controller
     [HttpPost]
     public async Task<IActionResult> EquipSkin(int skinId)
     {
-        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 0;
+        var postulantId = HttpContext.Session.GetInt32("idUsuario") ?? 3;
         try
         {
             await _tiendaService.EquipSkin(postulantId, skinId);

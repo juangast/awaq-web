@@ -11,7 +11,7 @@
     <div class="card tienda-card">
         <div class="card-body">
             <span class="coin-icon">S</span>
-            <h5 class="card-text"><span id="coins-amount">@Model.Coins</span> monedas</h5>
+            <h5 class="card-text"><span id="coins-amount">@Model.Coins.ToString("N0")</span> monedas</h5>
         </div>
     </div>
 
@@ -25,7 +25,7 @@
                 <h3 class="tienda-item-name">@skin.Name</h3>
                 <div class="tienda-item-price">
                     <span class="coin-icon">S</span>
-                    <span>@skin.Price</span>
+                    <span>@skin.Price.ToString("N0")</span>
                 </div>
 
                 @if (skin.Action == "buy")

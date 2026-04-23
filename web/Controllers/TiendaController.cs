@@ -24,12 +24,53 @@ public class TiendaController : Controller
         var model = new TiendaViewModel
         {
             Coins = coins.coins,
-            Skins = skins.Select(s => SkinCardViewModel.FromSkin(s, coins.coins)).ToList(),
+            Skins = skins.Select(s => BuildSkinCard(s, coins.coins)).ToList(),
             ToastKind = TempData["ToastKind"] as string,
             ToastMessage = TempData["ToastMessage"] as string
         };
 
         return View(model);
+    }
+
+    private static SkinCardViewModel BuildSkinCard(SkinViewModel skin, int currentCoins)
+    {
+        var card = new SkinCardViewModel
+        {
+            SkinId = skin.skin_id,
+            Name = skin.name,
+            ImageUrl = skin.image_url,
+            Price = skin.price
+        };
+
+        if (skin.equipped == 1)
+        {
+            card.ButtonLabel = "Equipado";
+            card.ButtonCssClass = "equipped";
+            card.Action = "none";
+            card.IsDisabled = true;
+        }
+        else if (skin.owned == 1)
+        {
+            card.ButtonLabel = "Comprado";
+            card.ButtonCssClass = "owned";
+            card.Action = "equip";
+        }
+        else if (skin.price > currentCoins)
+        {
+            card.ButtonLabel = "No te alcanza";
+            card.ButtonCssClass = "locked";
+            card.Action = "none";
+            card.ShowLockIcon = true;
+            card.IsDisabled = true;
+        }
+        else
+        {
+            card.ButtonLabel = "Comprar";
+            card.ButtonCssClass = "";
+            card.Action = "buy";
+        }
+
+        return card;
     }
 
     [HttpPost]

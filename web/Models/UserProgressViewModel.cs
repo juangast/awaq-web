@@ -17,7 +17,6 @@ public class UserProgressViewModel {
         if(Minigames.Count == 0) return 0;
 
         var percentages = Minigames
-            .Where(m => m.PercentageCompleted() > 0)
             .Select(m => m.PercentageCompleted());
 
         if(!percentages.Any()) return 0;

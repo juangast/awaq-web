@@ -5,12 +5,17 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IUserProgressService, HttpUserProgressService>();
-builder.Services.AddHttpClient<IUserProgressService, HttpUserProgressService>();
-
+builder.Services.AddHttpClient<IUserProgressService, HttpUserProgressService>(client =>
+{
+    client.BaseAddress = new Uri("https://31.97.140.141:5002");
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+{
+    ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+});
 
 builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 {
-    client.BaseAddress = new Uri("https://127.0.0.1:2367/");
+    client.BaseAddress = new Uri("https://31.97.140.141:5004");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
@@ -18,7 +23,7 @@ builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 
 builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
 {
-    client.BaseAddress = new Uri("https://10.23.72.162:5050");
+    client.BaseAddress = new Uri("https://31.97.140.141:5001");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
@@ -26,7 +31,7 @@ builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
 
 builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosService>(client =>
 {
-    client.BaseAddress = new Uri("https://10.22.165.121:5050");
+    client.BaseAddress = new Uri("https://31.97.140.141:5003");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
@@ -34,7 +39,7 @@ builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosServi
 
 builder.Services.AddHttpClient<ILoginServices, LoginServices>(client =>
 {
-    client.BaseAddress = new Uri("https://127.0.0.1:5000/");
+    client.BaseAddress = new Uri("https://31.97.140.141:5005/");
 })
 .ConfigurePrimaryHttpMessageHandler(() =>
     new HttpClientHandler

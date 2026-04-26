@@ -19,8 +19,7 @@ public class HttpUserProgressService : IUserProgressService{
         var userId = id;
 
         try{            
-            var origin = "http://localhost:5001";
-            var url = $"{origin}/progress/{userId}";
+            var url = $"progress/{userId}";
 
             var response = await _httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();

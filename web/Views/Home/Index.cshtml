@@ -2,12 +2,122 @@
     ViewData["Title"] = "Bienvenido";
 }
 
-<div class="container">
-    <div class="row">
-        <div class="col"></div>
-        <div class="col-md-8 cont-login py-4">
-            Bienvenido a Awaq
-        </div>
-        <div class="col"></div>
+<!-- HERO -->
+<div class="container-fluid bg-light text-center py-5 my-4 rounded">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Tecnología y comunidad para cuidar el planeta</h1>
+        <p class="lead mt-3">
+            Inspirado en el trabajo de AWAQ,
+            impulsamos soluciones sostenibles para el futuro.
+        </p>
     </div>
+</div>
+
+<!-- SOBRE NOSOTROS -->
+<div class="container py-5 my-4 rounded">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Sobre AWAQ</h2>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="card-title">Misión</h4>
+                    <p class="card-text">
+                        Impulsar el cambio hacia un mundo más sostenible mediante proyectos que protejan el medio ambiente
+                        y mejoren la calidad de vida.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="card-title">Visión</h4>
+                    <p class="card-text">
+                        Ser un referente global en innovación ambiental, creando soluciones replicables en distintas regiones.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QUE HACEMOS -->
+<div class="container py-5 bg-light my-4 rounded">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">¿Qué hacemos?</h2>
+    </div>
+
+    <div class="row text-center">
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🌿 Conservación</h5>
+                    <p class="card-text">Protección de ecosistemas y biodiversidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🤝 Comunidad</h5>
+                    <p class="card-text">Trabajo directo con comunidades locales.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🔬 Investigación</h5>
+                    <p class="card-text">Proyectos científicos aplicados al medio ambiente.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">💻 Tecnología</h5>
+                    <p class="card-text">Herramientas digitales para monitoreo ambiental.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- IMPACTO -->
+<div class="container py-5 my-4">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Nuestro impacto</h2>
+        <p class="text-muted">
+            Generamos cambios reales en el entorno y en la vida de las personas.
+        </p>
+    </div>
+
+    <div class="row text-center">
+        <div class="col-md-4">
+            <h3 class="fw-bold text-verde">+50</h3>
+            <p>Proyectos ambientales</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="fw-bold text-verde">+1000</h3>
+            <p>Personas beneficiadas</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="fw-bold text-verde">+20</h3>
+            <p>Ecosistemas protegidos</p>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="container-fluid bg-verde text-white text-center py-5 my-4 rounded">
+    <h2 class="fw-bold">Sé parte del cambio</h2>
+    <p class="mb-4">Ayúdanos a construir un futuro más sostenible.</p>
+    <a asp-controller="Registrar" asp-action="Registrar" class="btn btn-light btn-lg">Participar</a>
 </div>

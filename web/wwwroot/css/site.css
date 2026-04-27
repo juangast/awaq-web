@@ -47,3 +47,15 @@ body {
   --bs-btn-border-color: var(--primary-impact-color);
   --bs-btn-hover-bg: var(--secondary-impact-color);
 }
+
+.rounded {
+  border-radius: 12px;
+}
+
+.bg-verde{
+  background-color: var(--secondary-impact-color);
+}
+
+.text-verde{
+  color: var(--primary-impact-color);
+}

@@ -1,4 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Globalization;
+using System.Text.Json;
 using web.Models;
 using web.Services;
 
@@ -15,32 +18,40 @@ public class RegistrarController : Controller
 
     public async Task<IActionResult> Registrar()
     {
-        await LoadLookups();
-        return View(new UsuarioRegistro());
+        return View(await BuildViewModel());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Registrar(UsuarioRegistro model)
+    public async Task<IActionResult> Registrar(RegistrarViewModel vm)
     {
-        if (!ModelState.IsValid)
+        if (vm.Confirmed)
         {
-            await LoadLookups();
-            return View(model);
+            if (TempData["PendingForm"] is not string json)
+                return RedirectToAction(nameof(Registrar));
+
+            var form = JsonSerializer.Deserialize<UsuarioRegistro>(json)!;
+
+            try
+            {
+                var newId = await _registrarUsuariosService.RegisterPostulant(form);
+                TempData["RegistrarSuccess"] = $"Cuenta creada exitosamente (ID {newId}).";
+                return RedirectToAction(nameof(Registrar));
+            }
+            catch (Exception ex)
+            {
+                TempData["RegistrarError"] = ex.Message;
+                return View(await BuildViewModel(form));
+            }
         }
 
-        try
-        {
-            var newId = await _registrarUsuariosService.RegisterPostulant(model);
-            TempData["RegistrarSuccess"] = $"Cuenta creada exitosamente (ID {newId}).";
-            return RedirectToAction(nameof(Registrar));
-        }
-        catch (Exception ex)
-        {
-            TempData["RegistrarError"] = ex.Message;
-            await LoadLookups();
-            return View(model);
-        }
+        if (!ModelState.IsValid)
+            return View(await BuildViewModel(vm.Form));
+
+        TempData["PendingForm"] = JsonSerializer.Serialize(vm.Form);
+        var withModal = await BuildViewModel(vm.Form);
+        withModal.ShowConfirmModal = true;
+        return View(withModal);
     }
 
     [HttpGet]
@@ -50,19 +61,32 @@ public class RegistrarController : Controller
         return Json(cities);
     }
 
-    private async Task LoadLookups()
+    private async Task<RegistrarViewModel> BuildViewModel(UsuarioRegistro? form = null)
     {
+        var textInfo = CultureInfo.GetCultureInfo("es-MX").TextInfo;
+
         var paisesTask = _registrarUsuariosService.GetPaises();
-        var tiposUsuarioTask = _registrarUsuariosService.GetTiposUsuario();
+        var tiposTask = _registrarUsuariosService.GetTiposUsuario();
         var ocupacionesTask = _registrarUsuariosService.GetOcupaciones();
         var interesesTask = _registrarUsuariosService.GetIntereses();
 
-        await Task.WhenAll(paisesTask, tiposUsuarioTask, ocupacionesTask, interesesTask);
+        await Task.WhenAll(paisesTask, tiposTask, ocupacionesTask, interesesTask);
 
-        ViewBag.Countries = paisesTask.Result;
-        ViewBag.UserTypes = tiposUsuarioTask.Result;
-        ViewBag.Occupations = ocupacionesTask.Result;
-        ViewBag.Interests = interesesTask.Result;
+        return new RegistrarViewModel
+        {
+            Form = form ?? new UsuarioRegistro { ComoTeEnteraste = "Redes sociales" },
+            Countries = paisesTask.Result
+                .Select(p => new SelectListItem(p.name, p.country_id.ToString()))
+                .ToList(),
+            UserTypes = tiposTask.Result
+                .Select(t => new SelectListItem(textInfo.ToTitleCase(t.name ?? ""), t.user_type_id.ToString()))
+                .ToList(),
+            Occupations = ocupacionesTask.Result
+                .Select(o => new SelectListItem(textInfo.ToTitleCase(o.name ?? ""), o.occupation_id.ToString()))
+                .ToList(),
+            Interests = interesesTask.Result
+                .Select(i => new InterestOption(i.interest_id, i.name ?? ""))
+                .ToList()
+        };
     }
 }
- 

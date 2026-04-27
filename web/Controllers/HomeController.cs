@@ -8,10 +8,6 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        if (string.IsNullOrEmpty(HttpContext.Session.GetString("username")))
-        {
-            return RedirectToAction("Login","Login");
-        }
         ViewData["username"] = HttpContext.Session.GetString("username");
         ViewData["idUsuario"] = HttpContext.Session.GetInt32("idUsuario");
 

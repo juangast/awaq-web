@@ -14,7 +14,7 @@ public class LoginServices: ILoginServices
         _httpClient = httpClient;
     }
 
-    public async Task<int> GetUserId(string Username_, string Password_)
+    public async Task<LoginResponse> GetUserId(string Username_, string Password_)
     {
         var loginData = new UsuarioLogin
         {
@@ -28,8 +28,7 @@ public class LoginServices: ILoginServices
         Console.WriteLine(raw);
 
         var responseObj = await response.Content.ReadFromJsonAsync<LoginResponse>();
-        int result = responseObj.IdUsuario;
 
-        return result;
+        return responseObj;
     }
 }

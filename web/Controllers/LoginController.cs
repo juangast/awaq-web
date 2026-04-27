@@ -25,9 +25,9 @@ public class LoginController : Controller
     {
         if (ModelState.IsValid)
         {
-            var idUsuario = await _loginServices.GetUserId(usr.Username,usr.Password);
+            var Usuario = await _loginServices.GetUserId(usr.Username,usr.Password);
 
-            if (idUsuario == -1)
+            if (Usuario.IdUsuario == -1)
             {
                 ViewData["MensajeError"] = "Usuario o contraseña incorrectos";
             }
@@ -35,7 +35,8 @@ public class LoginController : Controller
             {
                 HttpContext.Session.SetString("username",usr.Username);
                 HttpContext.Session.SetString("picturePath","student2.webp");
-                HttpContext.Session.SetInt32("idUsuario",idUsuario);
+                HttpContext.Session.SetInt32("idUsuario",Usuario.IdUsuario);
+                HttpContext.Session.SetString("tipoUsuario",Usuario.TipoUsuario);
 
                 return RedirectToAction("Index", "Home");
             }

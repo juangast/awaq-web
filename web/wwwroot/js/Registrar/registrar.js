@@ -1,19 +1,10 @@
 (function () {
-    const btnAbrir = document.getElementById('btn-abrir-confirmacion');
     const btnConfirmar = document.getElementById('btn-confirmar-registro');
-    const form = btnAbrir?.closest('form');
+    const form = document.querySelector('form');
 
-    if (btnAbrir && btnConfirmar && form) {
-        btnAbrir.addEventListener('click', () => {
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
-            const modal = new bootstrap.Modal(document.getElementById('confirmacionModal'));
-            modal.show();
-        });
-
+    if (btnConfirmar && form) {
         btnConfirmar.addEventListener('click', () => {
+            document.getElementById('Confirmed').value = 'true';
             form.submit();
         });
     }
@@ -72,6 +63,8 @@
                 .concat(cities.map(c => `<option value="${c.city_id}">${c.name}</option>`))
                 .join('');
             setOptions(options, false);
+            const preselected = citySel.dataset.selectedCity;
+            if (preselected) citySel.value = preselected;
         } catch (e) {
             setOptions(`<option value="">${placeholderError}</option>`, true);
         }

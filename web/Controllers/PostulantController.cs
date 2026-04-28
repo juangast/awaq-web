@@ -37,7 +37,7 @@ public class PostulantController : Controller
             }
         }
 
-        ViewBag.Paises = paises;
+        model.PaisesDisponibles = paises;
         return View(model);
     }
 
@@ -64,7 +64,7 @@ public class PostulantController : Controller
             }
         }
 
-        ViewBag.Paises = paises; 
+        model.PaisesDisponibles = paises; 
         return View(model);
     }
 

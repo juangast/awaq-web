@@ -61,8 +61,8 @@
                             <div class="col-md-6">
                                 <select asp-for="CountryId" id="selectPais" class="awaq-select" onchange="cargarCiudades(this.value)">
                                     <option value="" disabled selected>País</option>
-                                    @if(ViewBag.Paises != null) {
-                                        foreach (var pais in ViewBag.Paises)
+                                    @if(Model.PaisesDisponibles != null) {
+                                        foreach (var pais in Model.PaisesDisponibles)
                                         {
                                             <option value="@pais.country_id">@pais.name</option>
                                         }
@@ -93,7 +93,7 @@
 
                     <div class="row g-3 mt-2">
                         <div class="col-md-6">
-                            <button type="button" class="awaq-btn-outline" data-bs-toggle="modal" data-bs-target="#modalLimpiar">Limpiar formulario</button>
+                            <button type="button" class="awaq-btn-outline" onclick="window.history.back()">Cancelar</button>
                         </div>
                         <div class="col-md-6">
                             <button type="submit" class="awaq-btn-submit">Postularme</button>
@@ -101,24 +101,6 @@
                     </div>
                 </form>
                 }
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="modalLimpiar" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title"><i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>¿Limpiar formulario?</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                Se borrarán todos los datos ingresados.
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="reset" form="formPostulacion" class="btn btn-danger" data-bs-dismiss="modal">Sí, limpiar</button>
             </div>
         </div>
     </div>
@@ -145,6 +127,12 @@
 @section Scripts {
     <script>
         document.getElementById('formPostulacion').addEventListener('submit', function (e) {
+            if (typeof jQuery !== 'undefined' && $(this).data('validator')) {
+                if (!$(this).valid()) return;
+            } else if (!this.checkValidity()) {
+                return;
+            }
+
             if (!this.dataset.confirmed) {
                 e.preventDefault(); // Detiene el envío temporalmente
                 new bootstrap.Modal(document.getElementById('modalPostular')).show();

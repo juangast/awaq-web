@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace web.Models
@@ -26,5 +27,7 @@ namespace web.Models
         [Required(ErrorMessage = "El número telefónico es obligatorio")]
         [Phone(ErrorMessage = "Ingresa un formato de teléfono válido")]
         public string Telefono { get; set; }
+
+        public IEnumerable<PaisResponseViewModel>? PaisesDisponibles { get; set; }
     }
 }

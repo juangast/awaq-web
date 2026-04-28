@@ -38,7 +38,10 @@ public class LoginController : Controller
                 HttpContext.Session.SetInt32("idUsuario",Usuario.IdUsuario);
                 HttpContext.Session.SetString("tipoUsuario",Usuario.TipoUsuario);
 
-                return RedirectToAction("Index", "Home");
+                if (Usuario.TipoUsuario == "admin")
+                    return RedirectToAction("Dashboard_Admin", "Home");
+                else
+                    return RedirectToAction("Dashboard_Usuarios","Home");
             }
         }
 

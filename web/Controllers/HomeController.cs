@@ -24,6 +24,16 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult Dashboard_Admin()
+    {
+        return View();
+    }
+
+    public IActionResult Dashboard_Usuarios()
+    {
+        return View();
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

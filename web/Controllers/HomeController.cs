@@ -14,7 +14,22 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Privacy()
+    public IActionResult Preguntas()
+    {
+        return View();
+    }
+
+    public IActionResult Juego()
+    {
+        return View();
+    }
+
+    public IActionResult Dashboard_Admin()
+    {
+        return View();
+    }
+
+    public IActionResult Dashboard_Usuarios()
     {
         return View();
     }

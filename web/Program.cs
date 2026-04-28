@@ -1,4 +1,5 @@
 using web.Services;
+using Microsoft.AspNetCore.StaticFiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -75,8 +76,12 @@ app.UseAuthorization();
 
 app.UseSession();
 
-app.MapStaticAssets();
-
+var provider = new FileExtensionContentTypeProvider();
+provider.Mappings[".data"] = "application/octet-stream";
+provider.Mappings[".wasm"] = "application/wasm";
+app.UseStaticFiles(new StaticFileOptions(){
+    ContentTypeProvider = provider,
+});
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

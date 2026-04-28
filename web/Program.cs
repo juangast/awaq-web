@@ -1,4 +1,5 @@
 using web.Services;
+using Microsoft.AspNetCore.StaticFiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +8,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IUserProgressService, HttpUserProgressService>();
 builder.Services.AddHttpClient<IUserProgressService, HttpUserProgressService>(client =>
 {
-    client.BaseAddress = new Uri("https://10.14.255.45:5003");
+    client.BaseAddress = new Uri("https://aposporic-lelah-microclimatic.ngrok-free.dev/gabriel/");
+    client.DefaultRequestHeaders.Add("ngrok-skip-browser-warning", "true");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
@@ -15,7 +17,8 @@ builder.Services.AddHttpClient<IUserProgressService, HttpUserProgressService>(cl
 
 builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 {
-    client.BaseAddress = new Uri("https://10.14.255.45:5000");
+    client.BaseAddress = new Uri("https://aposporic-lelah-microclimatic.ngrok-free.dev/luis/");
+    client.DefaultRequestHeaders.Add("ngrok-skip-browser-warning", "true");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
@@ -23,7 +26,8 @@ builder.Services.AddHttpClient<ITiendaService, TiendaService>(client =>
 
 builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
 {
-    client.BaseAddress = new Uri("https://10.14.255.45:5001");
+    client.BaseAddress = new Uri("https://aposporic-lelah-microclimatic.ngrok-free.dev/aaron/");
+    client.DefaultRequestHeaders.Add("ngrok-skip-browser-warning", "true");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
@@ -31,7 +35,8 @@ builder.Services.AddHttpClient<IPostulantService, PostulantService>(client =>
 
 builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosService>(client =>
 {
-    client.BaseAddress = new Uri("https://10.14.255.45:5002");
+    client.BaseAddress = new Uri("https://aposporic-lelah-microclimatic.ngrok-free.dev/juan/");
+    client.DefaultRequestHeaders.Add("ngrok-skip-browser-warning", "true");
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
 {
     ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
@@ -39,7 +44,8 @@ builder.Services.AddHttpClient<IRegistrarUsuariosService, RegistrarUsuariosServi
 
 builder.Services.AddHttpClient<ILoginServices, LoginServices>(client =>
 {
-    client.BaseAddress = new Uri("https://10.14.255.45:5004/");
+    client.BaseAddress = new Uri("https://aposporic-lelah-microclimatic.ngrok-free.dev/oscar/");
+    client.DefaultRequestHeaders.Add("ngrok-skip-browser-warning", "true");
 })
 .ConfigurePrimaryHttpMessageHandler(() =>
     new HttpClientHandler
@@ -70,8 +76,12 @@ app.UseAuthorization();
 
 app.UseSession();
 
-app.MapStaticAssets();
-
+var provider = new FileExtensionContentTypeProvider();
+provider.Mappings[".data"] = "application/octet-stream";
+provider.Mappings[".wasm"] = "application/wasm";
+app.UseStaticFiles(new StaticFileOptions(){
+    ContentTypeProvider = provider,
+});
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

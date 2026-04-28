@@ -27,7 +27,6 @@ h1{
 }
 
 body {
-  height: 200vh;
   margin-top: 200px;
   margin-bottom: 60px;
   background-color: var(--primary-bg-color);
@@ -58,4 +57,10 @@ body {
 
 .text-verde{
   color: var(--primary-impact-color);
+}
+
+.dashboards{
+  border:0; 
+  width:100%; 
+  display:block;
 }

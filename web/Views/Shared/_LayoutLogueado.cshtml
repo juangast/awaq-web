@@ -1,3 +1,5 @@
+@using Microsoft.AspNetCore.Http
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,9 +43,18 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Dashboard" asp-action="Progress">Progreso</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Postulant" asp-action="Postulant">Postúlate</a>
-                        </li>
+                        @if(Context.Session.GetString("tipoUsuario") == "admin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Dashboard_Admin">Estadísticas</a>
+                            </li> 
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Postulant" asp-action="Dashboard_Usuarios">Estadísticas</a>
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="btn btn-primary px-5" asp-area="" asp-controller="Login" asp-action="Logout">
                                 Cerrar sesión

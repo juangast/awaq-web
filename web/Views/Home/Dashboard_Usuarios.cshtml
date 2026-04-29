@@ -1,5 +1,11 @@
 @{
     ViewData["Title"] = "Estadísticas";
+
+    var userId = Context.Session.GetInt32("idUsuario");
+    var baseUrl = "https://datastudio.google.com/embed/reporting/c9490d4c-86b1-4e16-a9d1-1d3650cea724/page/lGXwF";
+
+    var parametro = Uri.EscapeDataString($"{{\"ds8.idpostulant\":{userId},\"ds10.idpostulant\":{userId},\"ds2.idpostulant\":{userId},\"ds9.idpostulant\":{userId}}}");
+    var lookerUrl = $"{baseUrl}?params={parametro}";
 }
 
 <h1 class="fw-bold mb-4 text-center">Estadísticas de tu progreso</h1>
@@ -11,12 +17,11 @@
                     Estadísticas
                 </div>
                 <div class="card-body p-0 overflow-hidden rounded-bottom-4">
-                    <iframe width="1200" height="1050"
-                        src="https://datastudio.google.com/embed/reporting/c654f2e1-ed94-4f1f-80a8-e50142cc42d2/page/v8PwF" 
-                        frameborder="0"
-                        class="dashboards" 
-                        allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts 
-                        allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+                    <iframe width="100%" height="1050" 
+                        src="@lookerUrl" 
+                        frameborder="0" style="border:0" 
+                        allowfullscreen sandbox="allow-storage-access-by-user-activation 
+                        allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
                     </iframe>
                 </div>
             </div>

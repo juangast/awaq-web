@@ -12,7 +12,11 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
@@ -21,28 +25,29 @@ html {
   min-height: 100%;
 }
 
-h1{
+h1 {
   color: var(--secondary-impact-color);
   font-weight: 1000;
 }
 
 body {
-  height: 200vh;
   margin-top: 200px;
   margin-bottom: 60px;
   background-color: var(--primary-bg-color);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
   color: var(--bg-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
   text-align: start;
 }
 
-.btn-primary{
+.btn-primary {
   --bs-btn-bg: var(--primary-impact-color);
   --bs-btn-border-color: var(--primary-impact-color);
   --bs-btn-hover-bg: var(--secondary-impact-color);
@@ -52,10 +57,10 @@ body {
   border-radius: 12px;
 }
 
-.bg-verde{
+.bg-verde {
   background-color: var(--secondary-impact-color);
 }
 
-.text-verde{
+.text-verde {
   color: var(--primary-impact-color);
 }

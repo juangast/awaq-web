@@ -64,3 +64,9 @@ body {
 .text-verde {
   color: var(--primary-impact-color);
 }
+
+.dashboards{
+  border:0; 
+  width:100%; 
+  display:block;
+}

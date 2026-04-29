@@ -96,7 +96,7 @@
                             <button type="button" class="awaq-btn-outline" data-bs-toggle="modal" data-bs-target="#modalLimpiar">Limpiar formulario</button>
                         </div>
                         <div class="col-md-6">
-                            <button type="submit" class="awaq-btn-submit">Postularme</button>
+                            <button type="button" class="awaq-btn-submit" id="btnPostularme">Postularme</button>
                         </div>
                     </div>
                 </form>
@@ -143,17 +143,23 @@
 </div>
 
 @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
     <script>
-        document.getElementById('formPostulacion').addEventListener('submit', function (e) {
-            if (!this.dataset.confirmed) {
-                e.preventDefault(); // Detiene el envío temporalmente
+        // Botón "Postularme": valida primero, modal solo si todo es válido
+        document.getElementById('btnPostularme').addEventListener('click', function () {
+            var $form = $('#formPostulacion');
+
+            // Ejecutar la validación de jQuery Validate (usa las Data Annotations del ViewModel)
+            if ($form.valid()) {
+                // Sin errores → mostrar modal de confirmación
                 new bootstrap.Modal(document.getElementById('modalPostular')).show();
             }
+            // Si hay errores, jQuery Validate ya los muestra junto a cada campo
         });
 
+        // Botón "Sí, postularme" del modal: enviar el formulario
         document.getElementById('btnConfirmarPostular').addEventListener('click', function () {
-            const form = document.getElementById('formPostulacion');
-            form.dataset.confirmed = 'true';
+            var form = document.getElementById('formPostulacion');
             bootstrap.Modal.getInstance(document.getElementById('modalPostular')).hide();
             form.submit();
         });
